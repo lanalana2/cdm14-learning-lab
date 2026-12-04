@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { SCENES, STAGES, CHECKPOINTS } from './deck/scenes'
+import { SCENES, STAGES, CHECKPOINTS, PHOTOS } from './deck/scenes'
 import { LAYOUTS } from './deck/Scenes'
 import { Mark } from './deck/Visuals'
 
@@ -46,7 +46,28 @@ export default function App() {
   const [index, setIndex] = useState(moderator ? readHash() : 0)
   const [dir, setDir] = useState(1)
   const [notes, setNotes] = useState(false)
+  const [idle, setIdle] = useState(false)
+  const [full, setFull] = useState(false)
   const scale = useScale()
+
+  const toggleFull = useCallback(() => {
+    if (document.fullscreenElement) document.exitFullscreen?.()
+    else document.documentElement.requestFullscreen?.().catch(() => {})
+  }, [])
+
+  // Load photos up front so every screen is ready even if the connection drops later.
+  useEffect(() => { PHOTOS.forEach((src) => { const im = new Image(); im.src = src }) }, [])
+
+  useEffect(() => {
+    const onFs = () => setFull(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', onFs)
+    let t
+    const wake = () => { setIdle(false); clearTimeout(t); t = setTimeout(() => setIdle(true), 2500) }
+    wake()
+    window.addEventListener('mousemove', wake)
+    window.addEventListener('touchstart', wake)
+    return () => { document.removeEventListener('fullscreenchange', onFs); window.removeEventListener('mousemove', wake); window.removeEventListener('touchstart', wake); clearTimeout(t) }
+  }, [])
 
   const go = useCallback((next) => {
     setIndex((cur) => {
@@ -73,15 +94,14 @@ export default function App() {
         case 'End': go(SCENES.length - 1); break
         case 'n': case 'N': setNotes((v) => !v); break
         case 'f': case 'F':
-          if (document.fullscreenElement) document.exitFullscreen()
-          else document.documentElement.requestFullscreen?.()
+          toggleFull()
           break
         default:
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [moderator, go])
+  }, [moderator, go, toggleFull])
 
   const scene = SCENES[index]
   const Layout = LAYOUTS[scene.layout]
@@ -89,7 +109,7 @@ export default function App() {
   const accent = scene.cp ? CHECKPOINTS[scene.cp].accent : 'violet'
 
   return (
-    <div className={`viewport accent-${accent}`}>
+    <div className={`viewport accent-${accent} ${idle ? 'idle' : ''}`}>
       <div className="bg">
         <div className="orb orb-a" />
         <div className="orb orb-b" />
@@ -122,6 +142,12 @@ export default function App() {
           <button onClick={() => go((c) => c - 1)} disabled={index === 0} title="Previous (Left arrow)">&#8592;</button>
           <span className="count">{index + 1} / {SCENES.length}</span>
           <button onClick={() => go((c) => c + 1)} disabled={index === SCENES.length - 1} title="Next (Right arrow)">&#8594;</button>
+          <button onClick={toggleFull} title="Full screen (F)">{full ? 'Exit full screen' : 'Full screen'}</button>
+        </div>
+      )}
+      {!moderator && (
+        <div className="controls viewer">
+          <button onClick={toggleFull}>{full ? 'Exit full screen' : 'Full screen'}</button>
         </div>
       )}
       {moderator && notes && (

@@ -1,3 +1,7 @@
+import albert from '../assets/albert.jpg'
+import candy from '../assets/candy.jpg'
+import julian from '../assets/julian.jpg'
+
 // Storyboard for the Learning Lab. Content is drawn from the session concept note.
 // Each scene has: stage (position on the road), layout, content and a moderator cue.
 
@@ -8,7 +12,7 @@ export const STAGES = [
   { key: 'cp2', label: 'Checkpoint 2' },
   { key: 'cp3', label: 'Checkpoint 3' },
   { key: 'discussion', label: 'Discussion' },
-  { key: 'support', label: 'Support' }
+  { key: 'close', label: 'Close' }
 ]
 
 export const CHECKPOINTS = {
@@ -19,6 +23,7 @@ export const CHECKPOINTS = {
     lens: 'The application has been submitted. How does it move through review, across agencies, efficiently and transparently?',
     presenter: 'Kimberly Cosbert',
     initials: 'KC',
+    photo: null,
     short: 'CH&PA',
     org: 'Government of Guyana',
     orgDetail: 'Central Housing and Planning Authority (CH&PA)',
@@ -39,6 +44,7 @@ export const CHECKPOINTS = {
     lens: 'The application is moving through review. What does climate risk information tell us about the infrastructure and community around it?',
     presenter: 'Albert Gilharry',
     initials: 'AG',
+    photo: albert,
     short: 'CCCCC',
     org: 'Caribbean Community Climate Change Centre',
     orgDetail: 'CCCCC',
@@ -59,6 +65,7 @@ export const CHECKPOINTS = {
     lens: 'Decisions now rely on connected digital systems and shared information. What safeguards keep them secure and trusted?',
     presenter: 'Candy Saunders-Alfred',
     initials: 'CS',
+    photo: candy,
     short: 'CARICOM IMPACS',
     org: 'CARICOM IMPACS',
     orgDetail: 'CARICOM Implementation Agency for Crime and Security',
@@ -74,30 +81,28 @@ export const CHECKPOINTS = {
   }
 }
 
+export const MODERATOR = {
+  name: 'Julian Cadogan',
+  initials: 'JC',
+  photo: julian,
+  role: 'Founder and Technical Director, Caliper Drone Services',
+  role2: 'Company Secretary, Guyana Drone Operators Association'
+}
+
+export const PHOTOS = [albert, candy, julian]
+
 export const SCENES = [
   {
     id: 'title',
     stage: 'welcome',
     layout: 'title',
-    cue: 'Holding screen as participants settle. Welcome the room and open the Learning Lab.'
-  },
-  {
-    id: 'moderator',
-    stage: 'welcome',
-    layout: 'moderator',
-    cue: 'Introduce yourself.'
+    cue: 'Holding screen. Welcome the room, introduce yourself and open the Learning Lab.'
   },
   {
     id: 'overview',
     stage: 'welcome',
     layout: 'overview',
-    cue: 'Introduce the session: digital tools and risk information supporting faster, more transparent and risk-informed planning and development decisions.'
-  },
-  {
-    id: 'expect',
-    stage: 'welcome',
-    layout: 'expect',
-    cue: 'Explain how the session will run and what participants will leave with.'
+    cue: 'Introduce the session and what participants can expect: one development challenge, three checkpoints, practical demonstrations, then discussion.'
   },
   {
     id: 'panel',
@@ -106,73 +111,33 @@ export const SCENES = [
     cue: 'Introduce the three presenters and their organisations. Each will take one checkpoint.'
   },
   {
-    id: 'scenario-proposal',
+    id: 'challenge',
     stage: 'challenge',
-    layout: 'proposal',
-    cue: 'Set the scene. A housing development is proposed in a growing Caribbean community. This is the common thread for the session.'
+    layout: 'challenge',
+    cue: 'Set the scene. A housing development is proposed and the application must move through approval and multi-agency review. Government is seeking three things at once.'
   },
   {
-    id: 'scenario-needs',
-    stage: 'challenge',
-    layout: 'needs',
-    cue: 'The application must move through approval and multi-agency review. Government wants three things at once: efficiency and transparency, risk-informed decisions, and secure, reliable systems.'
-  },
-  {
-    id: 'scenario-question',
+    id: 'question',
     stage: 'challenge',
     layout: 'question',
     cue: 'Pose the central question, then show how the three checkpoints will answer it.'
   },
-  {
-    id: 'opening-poll',
-    stage: 'challenge',
-    layout: 'poll',
-    poll: {
-      kicker: 'Opening Poll',
-      question: 'Considering the development challenge, where do you see the greatest need for improvement in your own country?',
-      options: [
-        'Efficiency and transparency of planning and development approval processes',
-        'Access to and use of climate risk information for infrastructure and resilience planning',
-        'Coordination and information sharing across agencies',
-        'Security and reliability of digital systems',
-        'A combination of these'
-      ]
-    },
-    cue: 'Invite participants to respond in Whova. Allow a moment, then move to Checkpoint 1.'
-  },
-  { id: 'cp1-header', stage: 'cp1', layout: 'cpHeader', cp: 'cp1', cue: 'Transition: the application enters the approval process. Guyana takes the first checkpoint.' },
-  { id: 'cp1-presenter', stage: 'cp1', layout: 'cpPresenter', cp: 'cp1', cue: 'Introduce Kimberly Cosbert, Central Housing and Planning Authority, on behalf of the Government of Guyana. Hand over for the demonstration (10 minutes).' },
-  { id: 'cp2-header', stage: 'cp2', layout: 'cpHeader', cp: 'cp2', cue: 'Transition (1 to 2 minutes): connect the approval process just demonstrated to the wider climate risk affecting infrastructure and communities.' },
-  { id: 'cp2-presenter', stage: 'cp2', layout: 'cpPresenter', cp: 'cp2', cue: 'Introduce Albert Gilharry, CCCCC. Hand over for the STAR demonstration (10 minutes).' },
-  { id: 'cp3-header', stage: 'cp3', layout: 'cpHeader', cp: 'cp3', cue: 'Transition (1 to 2 minutes): as these systems become connected and relied upon for decisions, they must be secure and trusted.' },
-  { id: 'cp3-presenter', stage: 'cp3', layout: 'cpPresenter', cp: 'cp3', cue: 'Introduce Candy Saunders-Alfred, CARICOM IMPACS. Hand over (10 minutes).' },
+  { id: 'cp1-header', stage: 'cp1', layout: 'cpHeader', cp: 'cp1', cue: 'The application enters the approval process. Introduce Kimberly Cosbert, Central Housing and Planning Authority, on behalf of the Government of Guyana.' },
+  { id: 'cp1-presenter', stage: 'cp1', layout: 'cpPresenter', cp: 'cp1', cue: 'Hand over for the demonstration (10 minutes). This screen stays up until the presenter switches to their own display.' },
+  { id: 'cp2-header', stage: 'cp2', layout: 'cpHeader', cp: 'cp2', cue: 'Transition (1 to 2 minutes): connect the approval process just demonstrated to the wider climate risk affecting infrastructure and communities. Introduce Albert Gilharry, CCCCC.' },
+  { id: 'cp2-presenter', stage: 'cp2', layout: 'cpPresenter', cp: 'cp2', cue: 'Hand over for the STAR demonstration (10 minutes).' },
+  { id: 'cp3-header', stage: 'cp3', layout: 'cpHeader', cp: 'cp3', cue: 'Transition (1 to 2 minutes): as these systems become connected and relied upon for decisions, they must be secure and trusted. Introduce Candy Saunders-Alfred, CARICOM IMPACS.' },
+  { id: 'cp3-presenter', stage: 'cp3', layout: 'cpPresenter', cp: 'cp3', cue: 'Hand over (10 minutes).' },
   {
     id: 'discussion',
     stage: 'discussion',
     layout: 'discussion',
-    cue: 'Draw the three checkpoints together, then facilitate discussion using questions submitted through Whova and from the floor.'
+    cue: 'Draw the three checkpoints together, then take questions from the floor.'
   },
   {
-    id: 'closing-poll',
-    stage: 'discussion',
-    layout: 'poll',
-    poll: {
-      kicker: 'Closing Poll',
-      question: 'Based on today’s Learning Lab, in which area would your organisation or country benefit most from further technical or resource support?',
-      options: [
-        'Digital permitting and development approval processes',
-        'Using climate risk information to identify vulnerable infrastructure and prioritise resilience investments',
-        'Information sharing and systems integration',
-        'Cybersecurity and digital resilience',
-        'Capacity development and technical assistance'
-      ]
-    },
-    cue: 'Invite participants to respond to the closing poll in Whova.'
-  },
-  {
-    id: 'support',
-    stage: 'support',
+    id: 'close',
+    stage: 'close',
     layout: 'support',
-    cue: 'Invite participants to follow up with the presenters through Whova. Leave this screen up as the session closes.'
+    cue: 'Thank the presenters and participants. Invite follow-up questions to the presenters through Whova after the session. Leave this screen up as the session closes.'
   }
 ]

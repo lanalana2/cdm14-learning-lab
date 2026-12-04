@@ -1,9 +1,15 @@
-import { CHECKPOINTS } from './scenes'
+import { CHECKPOINTS, MODERATOR } from './scenes'
 import { SitePlan, Pipeline, SecureNet, Icon } from './Visuals'
 
 // Small helper: staggered reveal. `i` sets the order in which elements arrive.
 const R = ({ i = 0, as: Tag = 'div', className = '', children, ...rest }) => (
   <Tag className={`rv ${className}`} style={{ '--i': i }} {...rest}>{children}</Tag>
+)
+
+const Avatar = ({ person, size = '' }) => (
+  <div className={`avatar ${size}`}>
+    {person.photo ? <img src={person.photo} alt={person.name || person.presenter} /> : <span>{person.initials}</span>}
+  </div>
 )
 
 const Kicker = ({ children, i = 0 }) => (
@@ -17,29 +23,22 @@ function Title() {
         <Kicker>CDM Road to Resilience: Checkpoint 2026</Kicker>
         <R i={1} as="h1" className="h-hero">Digital Permitting<br />for Risk Reduction</R>
         <R i={2} className="hero-sub"><span className="grad">Planning at Speed</span></R>
-        <R i={3} as="p" className="lead">
-          One development challenge. Three checkpoints. Practical demonstrations of the digital tools
-          supporting faster, safer and better-informed planning decisions.
-        </R>
-        <R i={4} className="chips">
+        <R i={3} className="chips">
           <span className="chip">8 December 2026</span>
           <span className="chip">Georgetown, Guyana</span>
           <span className="chip">Learning Lab</span>
         </R>
+        <R i={5} className="host">
+          <Avatar person={MODERATOR} size="md" />
+          <div>
+            <span className="cp-tag">Your Moderator</span>
+            <strong>{MODERATOR.name}</strong>
+            <em>{MODERATOR.role}</em>
+            <em className="dim">{MODERATOR.role2}</em>
+          </div>
+        </R>
       </div>
       <R i={2} className="col visual-col"><SitePlan /></R>
-    </div>
-  )
-}
-
-function Moderator() {
-  return (
-    <div className="center-stack">
-      <Kicker>Your Moderator</Kicker>
-      <R i={1} className="avatar xl"><span>JC</span></R>
-      <R i={2} as="h1" className="h-xl">Julian Cadogan</R>
-      <R i={3} as="p" className="role">Founder and Technical Director, Caliper Drone Services</R>
-      <R i={4} as="p" className="role dim">Company Secretary, Guyana Drone Operators Association</R>
     </div>
   )
 }
@@ -49,6 +48,12 @@ function Overview() {
     { icon: 'permit', title: 'Digital permitting', text: 'Improving the efficiency and transparency of multi-agency review' },
     { icon: 'risk', title: 'Climate risk information', text: 'Identifying vulnerable infrastructure and prioritising resilience investments' },
     { icon: 'shield', title: 'Secure digital systems', text: 'Cybersecurity and digital safeguards for trusted, resilient systems' }
+  ]
+  const steps = [
+    { icon: 'flag', label: 'One development challenge' },
+    { icon: 'route', label: 'Three checkpoints' },
+    { icon: 'screen', label: 'Practical demonstrations' },
+    { icon: 'chat', label: 'Discussion' }
   ]
   return (
     <div className="stack">
@@ -65,47 +70,16 @@ function Overview() {
           </R>
         ))}
       </div>
-      <R i={5} className="strip">
-        <Icon name="screen" size={22} />
-        <span>Practical demonstrations from Guyana's Single Window system and the Strategic Tool for Assessing Risks (STAR), with a regional perspective on cybersecurity and digital resilience</span>
+      <R i={6} className="steps">
+        <span className="subhead">How the session runs</span>
+        {steps.map((st, k) => (
+          <span key={st.label} className="step">
+            {k > 0 && <span className="step-arrow" />}
+            <Icon name={st.icon} size={22} />
+            {st.label}
+          </span>
+        ))}
       </R>
-    </div>
-  )
-}
-
-function Expect() {
-  const flow = [
-    { icon: 'flag', a: 'One challenge', b: 'A proposed housing development sets the scene' },
-    { icon: 'route', a: 'Three checkpoints', b: 'Each presenter addresses one part of the challenge' },
-    { icon: 'screen', a: 'Demonstrations', b: 'Tools and systems in use in the Caribbean' },
-    { icon: 'chat', a: 'Discussion', b: 'Your questions, through Whova and from the floor' }
-  ]
-  const outcomes = [
-    'Practical examples of how digital permitting, transparent review and climate risk information support faster, safer and better-informed decisions',
-    'A clearer understanding of how geospatial climate risk information identifies vulnerable infrastructure and informs resilience planning and investment',
-    'Key considerations and available regional support for secure, trusted and resilient digital systems'
-  ]
-  return (
-    <div className="stack">
-      <Kicker>What to Expect</Kicker>
-      <div className="flow">
-        {flow.map((f, k) => (
-          <R key={f.a} i={1 + k} className="flow-step">
-            <div className="flow-icon"><Icon name={f.icon} size={26} /></div>
-            <h3>{f.a}</h3>
-            <p>{f.b}</p>
-          </R>
-        ))}
-      </div>
-      <R i={5} className="subhead">You will leave with</R>
-      <div className="grid3">
-        {outcomes.map((o, k) => (
-          <R key={k} i={6 + k} className="glass card slim">
-            <span className="num">{k + 1}</span>
-            <p>{o}</p>
-          </R>
-        ))}
-      </div>
     </div>
   )
 }
@@ -121,7 +95,7 @@ function Panel() {
           return (
             <R key={key} i={2 + k} className={`glass card person accent-${c.accent}`}>
               <span className="cp-tag">Checkpoint {c.number}</span>
-              <div className="avatar"><span>{c.initials}</span></div>
+              <Avatar person={c} size="md" />
               <h3>{c.presenter}</h3>
               <p className="org">{c.org}</p>
               <p className="org dim">{c.orgDetail}</p>
@@ -135,40 +109,33 @@ function Panel() {
   )
 }
 
-function Proposal() {
-  return (
-    <div className="split">
-      <div className="col">
-        <Kicker>The Development Challenge</Kicker>
-        <R i={1} as="h1" className="h-xl">
-          A housing development is proposed in a <span className="grad">growing Caribbean community</span>
-        </R>
-        <R i={3} as="p" className="lead">
-          The application must move through the relevant planning and development approval processes,
-          including review across government agencies.
-        </R>
-      </div>
-      <R i={2} className="col visual-col"><SitePlan /></R>
-    </div>
-  )
-}
-
-function Needs() {
+function Challenge() {
   const needs = [
-    { icon: 'speed', accent: 'violet', title: 'Efficient and transparent', text: 'A planning and development approval process that moves at speed and can be followed by all parties' },
-    { icon: 'layers', accent: 'teal', title: 'Risk-informed', text: 'Available hazard and climate risk information appropriately informing planning and development decisions' },
-    { icon: 'shield', accent: 'coral', title: 'Secure and reliable', text: 'Digital systems and information that can be relied upon by those making decisions' }
+    { icon: 'speed', accent: 'violet', title: 'Efficient and transparent', text: 'An approval process that moves at speed and can be followed' },
+    { icon: 'layers', accent: 'teal', title: 'Risk-informed', text: 'Hazard and climate risk information informing decisions' },
+    { icon: 'shield', accent: 'coral', title: 'Secure and reliable', text: 'Digital systems and information that can be relied upon' }
   ]
   return (
-    <div className="stack">
-      <Kicker>The Development Challenge</Kicker>
-      <R i={1} as="h1" className="h-lg">As the application moves forward, Government is seeking a process that is</R>
-      <div className="grid3 tall">
+    <div className="stack tight">
+      <div className="split">
+        <div className="col">
+          <Kicker>The Development Challenge</Kicker>
+          <R i={1} as="h1" className="h-xl smaller">
+            A housing development is proposed in a <span className="grad">growing Caribbean community</span>
+          </R>
+          <R i={3} as="p" className="lead">
+            The application must move through the relevant planning and development approval processes,
+            including review across government agencies.
+          </R>
+        </div>
+        <R i={2} className="col visual-col compact"><SitePlan /></R>
+      </div>
+      <R i={7} className="subhead">Government is seeking a process that is</R>
+      <div className="grid3">
         {needs.map((n, k) => (
-          <R key={n.title} i={2 + k} className={`glass card need accent-${n.accent}`}>
-            <div className="icon-badge lg"><Icon name={n.icon} size={34} /></div>
-            <h3>{n.title}</h3>
-            <p>{n.text}</p>
+          <R key={n.title} i={8 + k} className={`glass need-pill accent-${n.accent}`}>
+            <div className="icon-badge"><Icon name={n.icon} /></div>
+            <div><strong>{n.title}</strong><em>{n.text}</em></div>
           </R>
         ))}
       </div>
@@ -204,24 +171,6 @@ function Question() {
   )
 }
 
-function Poll({ scene }) {
-  const p = scene.poll
-  return (
-    <div className="stack">
-      <Kicker>{p.kicker}<span className="kicker-sep" />Respond in Whova</Kicker>
-      <R i={1} as="h1" className="h-md wide">{p.question}</R>
-      <div className="poll">
-        {p.options.map((o, k) => (
-          <R key={k} i={2 + k} className="glass poll-opt">
-            <span className="letter">{String.fromCharCode(65 + k)}</span>
-            <span>{o}</span>
-          </R>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 const CP_VISUAL = {
   cp1: <Pipeline />,
   cp2: <SitePlan variant="risk" />,
@@ -239,8 +188,14 @@ function CpHeader({ scene }) {
         </R>
         <R i={1} as="h1" className="h-xl">{c.title}</R>
         <R i={2} as="p" className="lens">{c.lens}</R>
-        <R i={3} className="chips">
-          <span className="chip solid">{c.org}{c.org === 'Government of Guyana' ? ' - Central Housing and Planning Authority' : ''}</span>
+        <R i={4} className="host">
+          <Avatar person={c} size="md" />
+          <div>
+            <span className="cp-tag">Presenter</span>
+            <strong>{c.presenter}</strong>
+            <em>{c.org}</em>
+            <em className="dim">{c.orgDetail}</em>
+          </div>
         </R>
       </div>
       <R i={1} className="col visual-col">{CP_VISUAL[scene.cp]}</R>
@@ -257,7 +212,7 @@ function CpPresenter({ scene }) {
           <span className="cp-badge-num"><b>{c.number}</b></span>
           <span className="cp-badge-text">Checkpoint {c.number}</span>
         </R>
-        <R i={1} className="avatar lg"><span>{c.initials}</span></R>
+        <R i={1}><Avatar person={c} size="lg" /></R>
         <R i={2} as="h1" className="h-md">{c.presenter}</R>
         <R i={3} as="p" className="org big">{c.org}</R>
         <R i={3} as="p" className="org dim">{c.orgDetail}</R>
@@ -307,7 +262,7 @@ function Discussion() {
       </div>
       <R i={6} className="strip">
         <Icon name="chat" size={22} />
-        <span>Submit questions through Whova or raise your hand for a microphone</span>
+        <span>Questions from the floor: raise your hand for a microphone</span>
       </R>
     </div>
   )
@@ -321,8 +276,8 @@ function Support() {
   ]
   return (
     <div className="stack">
-      <Kicker>Connecting to Support</Kicker>
-      <R i={1} as="h1" className="h-lg">Thank you. <span className="grad">Continue the conversation.</span></R>
+      <Kicker>Thank You</Kicker>
+      <R i={1} as="h1" className="h-lg">Continue the conversation <span className="grad">with our presenters</span></R>
       <div className="grid3">
         {orgs.map((o, k) => (
           <R key={o.key} i={2 + k} className={`glass card accent-${CHECKPOINTS[o.key].accent}`}>
@@ -330,13 +285,13 @@ function Support() {
             <h3>{o.name}</h3>
             <p>{o.text}</p>
             <div className="rule" />
-            <p className="contact">{CHECKPOINTS[o.key].presenter}</p>
+            <div className="contact-row"><Avatar person={CHECKPOINTS[o.key]} size="sm" /><p className="contact">{CHECKPOINTS[o.key].presenter}</p></div>
           </R>
         ))}
       </div>
       <R i={5} className="strip">
         <Icon name="link" size={22} />
-        <span>Direct follow-up questions to the presenters through Whova's networking and contact options</span>
+        <span>After the session, direct your follow-up questions to the presenters through the Whova app</span>
       </R>
     </div>
   )
@@ -344,14 +299,10 @@ function Support() {
 
 export const LAYOUTS = {
   title: Title,
-  moderator: Moderator,
   overview: Overview,
-  expect: Expect,
   panel: Panel,
-  proposal: Proposal,
-  needs: Needs,
+  challenge: Challenge,
   question: Question,
-  poll: Poll,
   cpHeader: CpHeader,
   cpPresenter: CpPresenter,
   discussion: Discussion,
