@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { CHECKPOINTS, MODERATOR, RESOURCES } from './scenes'
 import { CommunityScene, Pipeline, SecureNet, RiskLayers, QrPlaceholder, Icon } from './Visuals'
 
@@ -269,27 +270,39 @@ function Discussion() {
   )
 }
 
+const RES_PAGES = []
+for (let i = 0; i < RESOURCES.length; i += 3) RES_PAGES.push(RESOURCES.slice(i, i + 3))
+const RES_SECONDS = 9
+
 function Resources() {
+  const [page, setPage] = useState(0)
+  useEffect(() => {
+    const t = setTimeout(() => setPage((p) => (p + 1) % RES_PAGES.length), RES_SECONDS * 1000)
+    return () => clearTimeout(t)
+  }, [page])
   return (
     <div className="stack">
       <Kicker>Thank You</Kicker>
       <R i={1} as="h1" className="h-md">Resources to support your work on <span className="grad">digital tools for risk reduction</span></R>
-      <div className="res-grid">
-        {RESOURCES.map((r, k) => (
-          <R key={r.short} i={2 + k} className="glass res">
+      <div className="carousel" key={page}>
+        {RES_PAGES[page].map((r, k) => (
+          <div key={r.short} className="glass res-card rv" style={{ '--i': k }}>
             <QrPlaceholder />
-            <div>
-              <strong>{r.short}</strong>
-              <em>{r.name}</em>
-              <span>{r.text}</span>
-            </div>
-          </R>
+            <span className="ph-note">Placeholder QR code</span>
+            <strong>{r.short}</strong>
+            <em>{r.name}</em>
+            <span>{r.text}</span>
+          </div>
         ))}
       </div>
-      <R i={11} className="strip">
-        <Icon name="link" size={22} />
-        <span>Scan a code to visit the partner's programmes and resources</span>
-      </R>
+      <div className="car-nav">
+        {RES_PAGES.map((_, k) => (
+          <button key={k} className={`car-dot ${k === page ? 'on' : ''}`} onClick={() => setPage(k)} aria-label={`Show partners group ${k + 1}`}>
+            {k === page && <span style={{ animationDuration: RES_SECONDS + 's' }} />}
+          </button>
+        ))}
+        <span className="car-note">Scan a code to visit the partner's programmes and resources</span>
+      </div>
     </div>
   )
 }

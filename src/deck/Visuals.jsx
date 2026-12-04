@@ -353,7 +353,7 @@ export function QrPlaceholder() {
       ))}
       {cells.map(([x, y]) => <rect key={x + '-' + y} x={6 + x * 8.700} y={6 + y * 8.700} width="6.500" height="6.500" rx="1" fill="#2a1a4a" opacity="0.28" />)}
       <rect x="6" y="36" width="78" height="18" rx="9" fill="#2a1a4a" />
-      <text x="45" y="48.500" textAnchor="middle" style={{ font: '700 7px var(--display)', fill: '#fff', letterSpacing: '0.08em' }}>QR TO FOLLOW</text>
+      <text x="45" y="48.500" textAnchor="middle" style={{ font: '700 7px var(--display)', fill: '#fff', letterSpacing: '0.08em' }}>PLACEHOLDER</text>
     </svg>
   )
 }
