@@ -2,6 +2,5 @@
 command = "npm run build"
 cwd = "./"
 
-[build.upload]
-format = "modules"
-main = "./dist"
+[env.production]
+pages_build_output_dir = "dist"
