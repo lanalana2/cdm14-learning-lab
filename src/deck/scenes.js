@@ -12,7 +12,7 @@ export const STAGES = [
   { key: 'cp2', label: 'Checkpoint 2' },
   { key: 'cp3', label: 'Checkpoint 3' },
   { key: 'discussion', label: 'Discussion' },
-  { key: 'close', label: 'Close' }
+  { key: 'close', label: 'Resources' }
 ]
 
 export const CHECKPOINTS = {
@@ -25,8 +25,9 @@ export const CHECKPOINTS = {
     initials: 'KC',
     photo: null,
     short: 'CH&PA',
-    org: 'Government of Guyana',
-    orgDetail: 'Central Housing and Planning Authority (CH&PA)',
+    jobTitle: null,
+    org: 'Government of Guyana, Central Housing and Planning Authority (CH&PA)',
+    bio: [],
     talk: 'Digital Permitting for Planning at Speed: Efficient and Transparent Review Systems',
     mode: 'Live demonstration',
     modeDetail: "Guyana's Single Window system",
@@ -46,8 +47,13 @@ export const CHECKPOINTS = {
     initials: 'AG',
     photo: albert,
     short: 'CCCCC',
-    org: 'Caribbean Community Climate Change Centre',
-    orgDetail: 'CCCCC',
+    jobTitle: 'Lead, Research and Climate Data Services Unit',
+    org: 'Caribbean Community Climate Change Centre (CCCCC)',
+    bio: [
+      'Big Data Analyst and Software Engineer',
+      'More than 17 years in technology and data-centric fields',
+      'MSc Data Science, City University of New York'
+    ],
     talk: 'Strategic Tool for Assessing Risks (STAR): Climate Risk Information for Resilience Planning and Investment',
     mode: 'Live demonstration',
     modeDetail: 'Strategic Tool for Assessing Risks (STAR)',
@@ -67,8 +73,13 @@ export const CHECKPOINTS = {
     initials: 'CS',
     photo: candy,
     short: 'CARICOM IMPACS',
-    org: 'CARICOM IMPACS',
-    orgDetail: 'CARICOM Implementation Agency for Crime and Security',
+    jobTitle: 'Cyber Analyst',
+    org: 'CARICOM Implementation Agency for Crime and Security (CARICOM IMPACS)',
+    bio: [
+      'More than 18 years in law enforcement and information technology',
+      'Former ICT Technician and Digital Forensics Investigator',
+      'Master\'s degree in Forensic Computing and Cybercrime Investigation'
+    ],
     talk: 'Safe and Trusted Digital Systems: Securing Risk-Informed Planning',
     mode: 'Regional perspective',
     modeDetail: 'Cybersecurity and digital resilience',
@@ -88,6 +99,18 @@ export const MODERATOR = {
   role: 'Founder and Technical Director, Caliper Drone Services',
   role2: 'Company Secretary, Guyana Drone Operators Association'
 }
+
+// Partner resources from the concept note. Links and QR codes to be confirmed with each partner.
+export const RESOURCES = [
+  { name: 'Central Housing and Planning Authority', short: 'CH&PA', text: 'Guyana\'s Single Window planning and development approval system' },
+  { name: 'Caribbean Community Climate Change Centre', short: 'CCCCC', text: 'Strategic Tool for Assessing Risks (STAR) and climate risk information' },
+  { name: 'CARICOM Implementation Agency for Crime and Security', short: 'CARICOM IMPACS', text: 'Regional cybersecurity resources, expertise and support' },
+  { name: 'Caribbean Disaster Emergency Management Agency', short: 'CDEMA', text: 'Partner programmes and resources' },
+  { name: 'Inter-American Development Bank', short: 'IDB', text: 'Partner programmes and resources' },
+  { name: 'Caribbean Development Bank', short: 'CDB', text: 'Partner programmes and resources' },
+  { name: 'European Union', short: 'EU', text: 'Partner programmes and resources' },
+  { name: 'UK Foreign, Commonwealth & Development Office', short: 'FCDO', text: 'Partner programmes and resources' }
+]
 
 export const PHOTOS = [albert, candy, julian]
 
@@ -122,22 +145,22 @@ export const SCENES = [
     layout: 'question',
     cue: 'Pose the central question, then show how the three checkpoints will answer it.'
   },
-  { id: 'cp1-header', stage: 'cp1', layout: 'cpHeader', cp: 'cp1', cue: 'The application enters the approval process. Introduce Kimberly Cosbert, Central Housing and Planning Authority, on behalf of the Government of Guyana.' },
+  { id: 'cp1-header', stage: 'cp1', layout: 'cpHeader', cp: 'cp1', cue: 'The application enters the approval process. Introduce Kimberly Cosbert of the Central Housing and Planning Authority (CH&PA), presenting on behalf of the Government of Guyana.' },
   { id: 'cp1-presenter', stage: 'cp1', layout: 'cpPresenter', cp: 'cp1', cue: 'Hand over for the demonstration (10 minutes). This screen stays up until the presenter switches to their own display.' },
-  { id: 'cp2-header', stage: 'cp2', layout: 'cpHeader', cp: 'cp2', cue: 'Transition (1 to 2 minutes): connect the approval process just demonstrated to the wider climate risk affecting infrastructure and communities. Introduce Albert Gilharry, CCCCC.' },
+  { id: 'cp2-header', stage: 'cp2', layout: 'cpHeader', cp: 'cp2', cue: 'Transition (1 to 2 minutes): connect the approval process just demonstrated to the wider climate risk affecting infrastructure and communities. Introduce Albert Gilharry, Lead of the Research and Climate Data Services Unit at the Caribbean Community Climate Change Centre (CCCCC). A Big Data Analyst and Software Engineer with more than 17 years in technology and data-centric fields, he holds a Bachelor\'s Degree in Information Technology from the University of Belize and a Master\'s Degree in Data Science from the City University of New York.' },
   { id: 'cp2-presenter', stage: 'cp2', layout: 'cpPresenter', cp: 'cp2', cue: 'Hand over for the STAR demonstration (10 minutes).' },
-  { id: 'cp3-header', stage: 'cp3', layout: 'cpHeader', cp: 'cp3', cue: 'Transition (1 to 2 minutes): as these systems become connected and relied upon for decisions, they must be secure and trusted. Introduce Candy Saunders-Alfred, CARICOM IMPACS.' },
+  { id: 'cp3-header', stage: 'cp3', layout: 'cpHeader', cp: 'cp3', cue: 'Transition (1 to 2 minutes): as these systems become connected and relied upon for decisions, they must be secure and trusted. Introduce Candy Saunders-Alfred, Cyber Analyst at the CARICOM IMPACS Cyber Fusion. She has more than 18 years of experience as a law-enforcement officer and in information technology, including as an ICT Technician and Digital Forensics Investigator, and holds a master\'s degree in Forensic Computing and Cybercrime Investigation.' },
   { id: 'cp3-presenter', stage: 'cp3', layout: 'cpPresenter', cp: 'cp3', cue: 'Hand over (10 minutes).' },
   {
     id: 'discussion',
     stage: 'discussion',
     layout: 'discussion',
-    cue: 'Draw the three checkpoints together, then take questions from the floor.'
+    cue: 'Draw the three checkpoints together, then open the floor for questions. Before moving on, let participants know that further questions can be put to the presenters through the Whova app after the session.'
   },
   {
     id: 'close',
     stage: 'close',
-    layout: 'support',
-    cue: 'Thank the presenters and participants. Invite follow-up questions to the presenters through Whova after the session. Leave this screen up as the session closes.'
+    layout: 'resources',
+    cue: 'Thank the presenters and participants. Invite participants to scan the codes for resources to support their own work, and remind them that further questions to the presenters can be sent through the Whova app. Leave this screen up as the session closes.'
   }
 ]

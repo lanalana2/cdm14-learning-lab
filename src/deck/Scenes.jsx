@@ -1,5 +1,5 @@
-import { CHECKPOINTS, MODERATOR } from './scenes'
-import { SitePlan, Pipeline, SecureNet, Icon } from './Visuals'
+import { CHECKPOINTS, MODERATOR, RESOURCES } from './scenes'
+import { SitePlan, Pipeline, SecureNet, RiskLayers, QrPlaceholder, Icon } from './Visuals'
 
 // Small helper: staggered reveal. `i` sets the order in which elements arrive.
 const R = ({ i = 0, as: Tag = 'div', className = '', children, ...rest }) => (
@@ -97,8 +97,8 @@ function Panel() {
               <span className="cp-tag">Checkpoint {c.number}</span>
               <Avatar person={c} size="md" />
               <h3>{c.presenter}</h3>
+              {c.jobTitle && <p className="org strong">{c.jobTitle}</p>}
               <p className="org">{c.org}</p>
-              <p className="org dim">{c.orgDetail}</p>
               <div className="rule" />
               <p className="topic">{c.title}</p>
             </R>
@@ -173,7 +173,7 @@ function Question() {
 
 const CP_VISUAL = {
   cp1: <Pipeline />,
-  cp2: <SitePlan variant="risk" />,
+  cp2: <RiskLayers />,
   cp3: <SecureNet />
 }
 
@@ -193,8 +193,8 @@ function CpHeader({ scene }) {
           <div>
             <span className="cp-tag">Presenter</span>
             <strong>{c.presenter}</strong>
-            <em>{c.org}</em>
-            <em className="dim">{c.orgDetail}</em>
+            {c.jobTitle && <em>{c.jobTitle}</em>}
+            <em className={c.jobTitle ? 'dim' : ''}>{c.org}</em>
           </div>
         </R>
       </div>
@@ -214,9 +214,14 @@ function CpPresenter({ scene }) {
         </R>
         <R i={1}><Avatar person={c} size="lg" /></R>
         <R i={2} as="h1" className="h-md">{c.presenter}</R>
+        {c.jobTitle && <R i={3} as="p" className="org big strong">{c.jobTitle}</R>}
         <R i={3} as="p" className="org big">{c.org}</R>
-        <R i={3} as="p" className="org dim">{c.orgDetail}</R>
-        <R i={4} className="mode">
+        {c.bio.length > 0 && (
+          <R i={4} as="ul" className="bio">
+            {c.bio.map((b) => <li key={b}>{b}</li>)}
+          </R>
+        )}
+        <R i={5} className="mode">
           <span className="live-dot" />
           <div><strong>{c.mode}</strong><em>{c.modeDetail}</em></div>
         </R>
@@ -241,17 +246,17 @@ function Discussion() {
   return (
     <div className="stack center">
       <Kicker>Audience Discussion</Kicker>
-      <R i={1} as="h1" className="h-xl">Your questions</R>
-      <R i={2} as="p" className="lead center-text">
-        From the development approval process, through risk-informed planning, to the safeguards
-        needed to support trusted digital systems.
+      <R i={1} as="h1" className="h-hero floor">The floor is <span className="grad">open</span></R>
+      <R i={2} className="floor-cta">
+        <span className="mic"><Icon name="mic" size={30} /></span>
+        <div><strong>Raise your hand for a microphone</strong><em>Questions and reflections for any of the three presenters</em></div>
       </R>
       <div className="cp-row">
         {['cp1', 'cp2', 'cp3'].map((key, k) => {
           const c = CHECKPOINTS[key]
           return (
             <R key={key} i={3 + k} className={`glass cp-pill done accent-${c.accent}`}>
-              <span className="cp-num">{c.number}</span>
+              <Avatar person={c} size="sm" />
               <div>
                 <strong>{c.title}</strong>
                 <em>{c.presenter}, {c.short}</em>
@@ -260,38 +265,30 @@ function Discussion() {
           )
         })}
       </div>
-      <R i={6} className="strip">
-        <Icon name="chat" size={22} />
-        <span>Questions from the floor: raise your hand for a microphone</span>
-      </R>
     </div>
   )
 }
 
-function Support() {
-  const orgs = [
-    { key: 'cp1', name: 'Central Housing and Planning Authority', sub: 'Government of Guyana', text: 'Digital permitting and transparent development approval processes' },
-    { key: 'cp2', name: 'Caribbean Community Climate Change Centre', sub: 'CCCCC', text: 'Climate risk information, vulnerable infrastructure and resilience investment' },
-    { key: 'cp3', name: 'CARICOM IMPACS', sub: 'CARICOM Implementation Agency for Crime and Security', text: 'Cybersecurity and secure, trusted digital systems' }
-  ]
+function Resources() {
   return (
     <div className="stack">
       <Kicker>Thank You</Kicker>
-      <R i={1} as="h1" className="h-lg">Continue the conversation <span className="grad">with our presenters</span></R>
-      <div className="grid3">
-        {orgs.map((o, k) => (
-          <R key={o.key} i={2 + k} className={`glass card accent-${CHECKPOINTS[o.key].accent}`}>
-            <span className="cp-tag">{o.sub}</span>
-            <h3>{o.name}</h3>
-            <p>{o.text}</p>
-            <div className="rule" />
-            <div className="contact-row"><Avatar person={CHECKPOINTS[o.key]} size="sm" /><p className="contact">{CHECKPOINTS[o.key].presenter}</p></div>
+      <R i={1} as="h1" className="h-md">Resources to support your work on <span className="grad">digital tools for risk reduction</span></R>
+      <div className="res-grid">
+        {RESOURCES.map((r, k) => (
+          <R key={r.short} i={2 + k} className="glass res">
+            <QrPlaceholder />
+            <div>
+              <strong>{r.short}</strong>
+              <em>{r.name}</em>
+              <span>{r.text}</span>
+            </div>
           </R>
         ))}
       </div>
-      <R i={5} className="strip">
+      <R i={11} className="strip">
         <Icon name="link" size={22} />
-        <span>After the session, direct your follow-up questions to the presenters through the Whova app</span>
+        <span>Scan a code to visit the partner's programmes and resources</span>
       </R>
     </div>
   )
@@ -306,5 +303,5 @@ export const LAYOUTS = {
   cpHeader: CpHeader,
   cpPresenter: CpPresenter,
   discussion: Discussion,
-  support: Support
+  resources: Resources
 }

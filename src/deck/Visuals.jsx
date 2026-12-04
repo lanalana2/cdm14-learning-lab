@@ -230,6 +230,7 @@ const ICON_PATHS = {
   screen: 'M3 4h18v12H3z M8 20h8 M12 16v4',
   route: 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M8 17h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8',
   flag: 'M5 21V4 M5 4h12l-2 4 2 4H5',
+  mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z M6 11a6 6 0 0 0 12 0 M12 17v4 M9 21h6',
   link: 'M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1 M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1'
 }
 
@@ -237,6 +238,122 @@ export function Icon({ name, size = 28 }) {
   return (
     <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={ICON_PATHS[name]} />
+    </svg>
+  )
+}
+
+// Checkpoint 2: separate data layers brought together to reveal climate risk hotspots.
+const ISO = (top, cx = 232) => `matrix(1,0.22,-1,0.22,${cx},${top})`
+
+function Plane({ top, color, label, sub, delay, children, result }) {
+  return (
+    <g className="lot" style={{ '--d': delay + 's' }}>
+      <g className={result ? '' : 'floaty'} style={{ '--d': delay + 's' }}>
+        <g transform={ISO(top)}>
+          <rect width="200" height="200" rx="10" fill={color} fillOpacity={result ? 0.2 : 0.12} stroke={color} strokeWidth="1.6" strokeOpacity="0.95" />
+          {[40, 80, 120, 160].map((v) => (
+            <g key={v}>
+              <line x1={v} y1="0" x2={v} y2="200" stroke={color} strokeOpacity="0.22" />
+              <line x1="0" y1={v} x2="200" y2={v} stroke={color} strokeOpacity="0.22" />
+            </g>
+          ))}
+          {children}
+        </g>
+        <line x1="436" y1={top + 44} x2="458" y2={top + 44} stroke={color} strokeOpacity="0.8" />
+        <text x="466" y={top + (sub ? 41 : 49)} className="svg-label strong" style={{ fill: result ? '#fff' : undefined }}>{label}</text>
+        {sub && <text x="466" y={top + 59} className="svg-label">{sub}</text>}
+      </g>
+    </g>
+  )
+}
+
+export function RiskLayers() {
+  const lots = []
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) lots.push({ x: 22 + c * 42, y: 22 + r * 42, r, c })
+  const hot = (l) => (l.r === 3 && l.c < 3) || (l.r === 2 && l.c === 0)
+  const beams = [32, 432]
+  return (
+    <svg className="visual risklayers" viewBox="0 0 600 480" role="img" aria-label="Climate hazard, infrastructure and other data layers combined to identify climate risk hotspots">
+      <defs>
+        <linearGradient id="rl-frame" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="rgba(255,255,255,0.10)" />
+          <stop offset="1" stopColor="rgba(255,255,255,0.02)" />
+        </linearGradient>
+        <linearGradient id="rl-beam" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#3FD0C0" stopOpacity="0" />
+          <stop offset="0.5" stopColor="#3FD0C0" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#FF7A4D" stopOpacity="0.9" />
+        </linearGradient>
+      </defs>
+      <rect x="14" y="14" width="572" height="452" rx="22" fill="url(#rl-frame)" stroke="rgba(255,255,255,0.18)" />
+      <text x="36" y="42" className="svg-tag">DATA LAYERS</text>
+      <text x="564" y="42" textAnchor="end" className="svg-tag dim">RISK HOTSPOTS IDENTIFIED</text>
+
+      {/* beams carrying each layer down into the combined picture */}
+      {beams.map((x, i) => (
+        <g key={i}>
+          <line className="flowline" x1={x} y1="100" x2={x} y2="390" stroke="url(#rl-beam)" strokeWidth="1.5" strokeDasharray="4 8" />
+          <circle cx={x} r="3.500" fill="#fff" opacity="0">
+            <animate attributeName="cy" from="100" to="390" dur="2.6s" begin={1.8 + i * 0.9 + 's'} repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin={1.8 + i * 0.9 + 's'} repeatCount="indefinite" />
+          </circle>
+        </g>
+      ))}
+
+      <Plane top={346} color="#FF7A4D" label="Climate risk" sub="hotspots" delay={1.5} result>
+        {lots.map((l, i) => (
+          <rect key={i} x={l.x} y={l.y} width="30" height="30" rx="4"
+            fill={hot(l) ? 'rgba(255,122,77,0.75)' : 'rgba(228,217,255,0.2)'}
+            stroke={hot(l) ? '#FFD2C2' : 'rgba(228,217,255,0.7)'} strokeWidth="1.2" />
+        ))}
+        {lots.filter(hot).map((l, i) => (
+          <circle key={i} className="ping" style={{ '--d': 2.2 + i * 0.4 + 's' }} cx={l.x + 15} cy={l.y + 15} r="14" fill="none" stroke="#FF7A4D" strokeWidth="2.500" />
+        ))}
+        <rect className="isoscan" x="0" y="0" width="200" height="26" fill="#fff" fillOpacity="0.16" />
+      </Plane>
+
+      <Plane top={236} color="#E4D9FF" label="Other relevant" sub="data" delay={1.0}>
+        {[[30, 40], [70, 150], [110, 60], [150, 120], [60, 95], [165, 35], [120, 170], [35, 165]].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="6" fill="#E4D9FF" fillOpacity="0.85" />
+        ))}
+      </Plane>
+
+      <Plane top={146} color="#A78BFA" label="Infrastructure" delay={0.6}>
+        <path d="M0 100 H200 M100 0 V200" stroke="#fff" strokeOpacity="0.7" strokeWidth="7" />
+        {lots.map((l, i) => (
+          <rect key={i} x={l.x + 3} y={l.y + 3} width="24" height="24" rx="3" fill="rgba(167,139,250,0.55)" stroke="#E4D9FF" strokeWidth="1" />
+        ))}
+      </Plane>
+
+      <Plane top={56} color="#3FD0C0" label="Climate hazard" delay={0.2}>
+        <path className="hazard" d="M0 120 C 40 95, 80 150, 120 122 S 180 96, 200 118 V200 H0 Z" fill="#3FD0C0" fillOpacity="0.5" />
+        <path d="M0 150 C 40 128, 80 176, 120 152 S 180 130, 200 148" fill="none" stroke="#fff" strokeOpacity="0.8" strokeWidth="1.5" strokeDasharray="5 6" />
+        <path d="M0 88 C 40 66, 80 116, 120 90 S 180 66, 200 86" fill="none" stroke="#3FD0C0" strokeWidth="1.5" strokeDasharray="5 6" />
+      </Plane>
+    </svg>
+  )
+}
+
+// Placeholder tile shown until partner links are confirmed. It is deliberately not a scannable code.
+export function QrPlaceholder() {
+  const cells = []
+  const on = (x, y) => ((x * 7 + y * 13 + x * y) % 5 < 2)
+  for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) {
+    const corner = (x < 3 && y < 3) || (x > 5 && y < 3) || (x < 3 && y > 5)
+    if (!corner && on(x, y)) cells.push([x, y])
+  }
+  return (
+    <svg className="qr" viewBox="0 0 90 90" aria-label="QR code to be added">
+      <rect width="90" height="90" rx="10" fill="rgba(255,255,255,0.92)" />
+      {[[8, 8], [62, 8], [8, 62]].map(([x, y]) => (
+        <g key={x + '-' + y}>
+          <rect x={x} y={y} width="20" height="20" rx="3" fill="none" stroke="#2a1a4a" strokeWidth="4" />
+          <rect x={x + 7} y={y + 7} width="6" height="6" fill="#2a1a4a" />
+        </g>
+      ))}
+      {cells.map(([x, y]) => <rect key={x + '-' + y} x={6 + x * 8.700} y={6 + y * 8.700} width="6.500" height="6.500" rx="1" fill="#2a1a4a" opacity="0.28" />)}
+      <rect x="6" y="36" width="78" height="18" rx="9" fill="#2a1a4a" />
+      <text x="45" y="48.500" textAnchor="middle" style={{ font: '700 7px var(--display)', fill: '#fff', letterSpacing: '0.08em' }}>QR TO FOLLOW</text>
     </svg>
   )
 }
