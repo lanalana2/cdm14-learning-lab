@@ -1,5 +1,6 @@
 import albert from '../assets/albert.jpg'
 import candy from '../assets/candy.jpg'
+import kimberly from '../assets/kimberly.jpg'
 import julian from '../assets/julian.jpg'
 
 // Storyboard for the Learning Lab. Content is drawn from the session concept note.
@@ -23,11 +24,15 @@ export const CHECKPOINTS = {
     lens: 'The application has been submitted. How does it move through review, across agencies, efficiently and transparently?',
     presenter: 'Kimberly Cosbert',
     initials: 'KC',
-    photo: null,
+    photo: kimberly,
     short: 'CH&PA',
-    jobTitle: null,
+    jobTitle: 'Planning Analyst',
     org: 'Government of Guyana, Central Housing and Planning Authority (CH&PA)',
-    bio: [],
+    bio: [
+      'Advances the Planning and Development Single Window System',
+      'Assesses major development proposals and develops planning regulations and standards',
+      'Bachelor of Laws (LLB) and Master\'s Degree in Sustainable Development'
+    ],
     talk: 'Digital Permitting for Planning at Speed: Efficient and Transparent Review Systems',
     mode: 'Live demonstration',
     modeDetail: "Guyana's Single Window system",
@@ -112,7 +117,7 @@ export const RESOURCES = [
   { name: 'UK Foreign, Commonwealth & Development Office', short: 'FCDO', text: 'Partner programmes and resources' }
 ]
 
-export const PHOTOS = [albert, candy, julian]
+export const PHOTOS = [kimberly, albert, candy, julian]
 
 export const SCENES = [
   {
@@ -145,7 +150,7 @@ export const SCENES = [
     layout: 'question',
     cue: 'Pose the central question, then show how the three checkpoints will answer it.'
   },
-  { id: 'cp1-header', stage: 'cp1', layout: 'cpHeader', cp: 'cp1', cue: 'The application enters the approval process. Introduce Kimberly Cosbert of the Central Housing and Planning Authority (CH&PA), presenting on behalf of the Government of Guyana.' },
+  { id: 'cp1-header', stage: 'cp1', layout: 'cpHeader', cp: 'cp1', cue: 'The application enters the approval process. Introduce Kimberly Cosbert, Planning Analyst at the Central Housing and Planning Authority (CH&PA), presenting on behalf of the Government of Guyana. She plays an active role in advancing the Planning and Development Single Window System through stakeholder engagement, interagency coordination, capacity-building and system improvement. She holds a Bachelor of Laws (LLB) and a Master\'s Degree in Sustainable Development.' },
   { id: 'cp1-presenter', stage: 'cp1', layout: 'cpPresenter', cp: 'cp1', cue: 'Hand over for the demonstration (10 minutes). This screen stays up until the presenter switches to their own display.' },
   { id: 'cp2-header', stage: 'cp2', layout: 'cpHeader', cp: 'cp2', cue: 'Transition (1 to 2 minutes): connect the approval process just demonstrated to the wider climate risk affecting infrastructure and communities. Introduce Albert Gilharry, Lead of the Research and Climate Data Services Unit at the Caribbean Community Climate Change Centre (CCCCC). A Big Data Analyst and Software Engineer with more than 17 years in technology and data-centric fields, he holds a Bachelor\'s Degree in Information Technology from the University of Belize and a Master\'s Degree in Data Science from the City University of New York.' },
   { id: 'cp2-presenter', stage: 'cp2', layout: 'cpPresenter', cp: 'cp2', cue: 'Hand over for the STAR demonstration (10 minutes).' },

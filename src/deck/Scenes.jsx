@@ -1,5 +1,5 @@
 import { CHECKPOINTS, MODERATOR, RESOURCES } from './scenes'
-import { SitePlan, Pipeline, SecureNet, RiskLayers, QrPlaceholder, Icon } from './Visuals'
+import { CommunityScene, Pipeline, SecureNet, RiskLayers, QrPlaceholder, Icon } from './Visuals'
 
 // Small helper: staggered reveal. `i` sets the order in which elements arrive.
 const R = ({ i = 0, as: Tag = 'div', className = '', children, ...rest }) => (
@@ -38,7 +38,7 @@ function Title() {
           </div>
         </R>
       </div>
-      <R i={2} className="col visual-col"><SitePlan /></R>
+      <R i={2} className="col visual-col"><CommunityScene /></R>
     </div>
   )
 }
@@ -128,7 +128,7 @@ function Challenge() {
             including review across government agencies.
           </R>
         </div>
-        <R i={2} className="col visual-col compact"><SitePlan /></R>
+        <R i={2} className="col visual-col compact"><CommunityScene /></R>
       </div>
       <R i={7} className="subhead">Government is seeking a process that is</R>
       <div className="grid3">

@@ -300,3 +300,6 @@ path.flowline { animation: dash 1.4s linear infinite; }
 .presenter .narrow { gap: 13px; }
 .presenter .narrow .h-md { font-size: 35px; white-space: nowrap; }
 .presenter .bio li { font-size: 17px; }
+.wave { animation: dash 2.2s linear infinite; }
+.wave.slow { animation-duration: 3.4s; animation-direction: reverse; }
+.parcel { animation: dash 1.6s linear infinite; }

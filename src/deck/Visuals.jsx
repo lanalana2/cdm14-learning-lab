@@ -357,3 +357,125 @@ export function QrPlaceholder() {
     </svg>
   )
 }
+
+// The development challenge in one picture: an established community, a proposed
+// development beside it, the climate risk along the water, and the secure digital
+// systems that the decision relies on.
+const A = 27.5, B = 14.5, HZ = 27, CX = 300, CY = 92
+const XY = (u, v) => P(u, v).split(',').map(Number)
+const P = (u, v, z = 0) => `${(CX + (u - v) * A).toFixed(1)},${(CY + (u + v) * B - z * HZ).toFixed(1)}`
+const poly = (...pts) => pts.map((p) => P(...p)).join(' ')
+
+function House({ u, v, s = 0.8, h = 0.75, tone = 'existing', delay = 0 }) {
+  const r = 0.5
+  const tones = {
+    existing: { a: 'rgba(228,217,255,0.30)', b: 'rgba(228,217,255,0.16)', roofA: 'rgba(228,217,255,0.55)', roofB: 'rgba(228,217,255,0.35)', line: 'rgba(228,217,255,0.7)' },
+    proposed: { a: 'rgba(167,139,250,0.75)', b: 'rgba(120,90,210,0.7)', roofA: '#ffffff', roofB: '#d9ccf7', line: '#ffffff' },
+    risk: { a: 'rgba(255,122,77,0.8)', b: 'rgba(214,88,48,0.8)', roofA: '#ffe1d6', roofB: '#ffb199', line: '#ffe1d6' }
+  }[tone]
+  const m = u + s / 2
+  return (
+    <g className={tone === 'existing' ? '' : 'lot'} style={{ '--d': delay + 's' }}>
+      <polygon points={poly([u, v + s, 0], [u + s, v + s, 0], [u + s, v + s, h], [u, v + s, h])} fill={tones.a} stroke={tones.line} strokeWidth="0.8" />
+      <polygon points={poly([u + s, v, 0], [u + s, v + s, 0], [u + s, v + s, h], [u + s, v, h])} fill={tones.b} stroke={tones.line} strokeWidth="0.8" />
+      <polygon points={poly([u, v + s, h], [u + s, v + s, h], [m, v + s, h + r])} fill={tones.a} stroke={tones.line} strokeWidth="0.8" />
+      <polygon points={poly([u, v, h], [u, v + s, h], [m, v + s, h + r], [m, v, h + r])} fill={tones.roofB} stroke={tones.line} strokeWidth="0.8" />
+      <polygon points={poly([u + s, v, h], [u + s, v + s, h], [m, v + s, h + r], [m, v, h + r])} fill={tones.roofA} stroke={tones.line} strokeWidth="0.8" />
+    </g>
+  )
+}
+
+function Callout({ x, y, w, color, label, sub, to, delay, children }) {
+  const path = `M${x + w / 2} ${y + 22} L${to[0]} ${to[1]}`
+  return (
+    <g className="lot" style={{ '--d': delay + 's' }}>
+      <path className="flowline" d={path} stroke={color} strokeWidth="1.4" strokeDasharray="4 6" fill="none" />
+      <circle cx={to[0]} cy={to[1]} r="4" fill={color} />
+      <circle r="3" fill="#fff" opacity="0"><set attributeName="opacity" to="1" begin={delay + 1 + 's'} /><animateMotion dur="2.4s" begin={delay + 1 + 's'} repeatCount="indefinite" path={path} /></circle>
+      <rect x={x} y={y} width={w} height="44" rx="22" fill="rgba(10,6,20,0.9)" stroke={color} strokeWidth="1.5" />
+      <circle cx={x + 22} cy={y + 22} r="14" fill={color} />
+      <g transform={`translate(${x + 13}, ${y + 13}) scale(0.75)`} fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{children}</g>
+      <text x={x + 44} y={y + 19} className="svg-label strong" style={{ fontSize: 13 }}>{label}</text>
+      <text x={x + 44} y={y + 34} className="svg-label" style={{ fontSize: 11 }}>{sub}</text>
+    </g>
+  )
+}
+
+export function CommunityScene() {
+  const existing = []
+  ;[0.5, 1.9].forEach((v, r) => { for (let u = 0.6 + r * 0.5; u < 9.2; u += 1.35) existing.push({ u, v }) })
+  const proposed = []
+  ;[4.9, 6.35].forEach((v, r) => [2.9, 4.15, 5.4, 6.65].forEach((u, c) => proposed.push({ u, v, r, c })))
+  return (
+    <svg className="visual community" viewBox="0 0 600 480" role="img" aria-label="A proposed housing development beside an established community, with climate risk along the water and secure digital systems supporting the decision">
+      <defs>
+        <linearGradient id="cs-frame" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="rgba(255,255,255,0.10)" />
+          <stop offset="1" stopColor="rgba(255,255,255,0.02)" />
+        </linearGradient>
+        <linearGradient id="cs-land" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#3a2566" stopOpacity="0.85" />
+          <stop offset="1" stopColor="#1d1236" stopOpacity="0.95" />
+        </linearGradient>
+        <linearGradient id="cs-water" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#3FD0C0" stopOpacity="0.75" />
+          <stop offset="1" stopColor="#1c8f96" stopOpacity="0.55" />
+        </linearGradient>
+        <linearGradient id="cs-hazard" x1="1" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FF7A4D" stopOpacity="0" />
+          <stop offset="1" stopColor="#FF7A4D" stopOpacity="0.6" />
+        </linearGradient>
+        <clipPath id="cs-clip"><rect x="14" y="14" width="572" height="452" rx="22" /></clipPath>
+      </defs>
+      <rect x="14" y="14" width="572" height="452" rx="22" fill="url(#cs-frame)" stroke="rgba(255,255,255,0.18)" />
+      <g clipPath="url(#cs-clip)">
+        {/* land, with a slab edge for depth */}
+        <polygon points={`${P(0, 10, 0)} ${P(10, 10, 0)} ${P(10, 10, -0.45)} ${P(0, 10, -0.45)}`} fill="#120a24" stroke="rgba(228,217,255,0.25)" />
+        <polygon points={`${P(10, 0, 0)} ${P(10, 10, 0)} ${P(10, 10, -0.45)} ${P(10, 0, -0.45)}`} fill="#0d0719" stroke="rgba(228,217,255,0.25)" />
+        <polygon points={poly([0, 0], [10, 0], [10, 10], [0, 10])} fill="url(#cs-land)" stroke="rgba(228,217,255,0.45)" />
+        {Array.from({ length: 9 }).map((_, i) => (
+          <g key={i} stroke="rgba(228,217,255,0.08)">
+            <line x1={P(i + 1, 0).split(',')[0]} y1={P(i + 1, 0).split(',')[1]} x2={P(i + 1, 10).split(',')[0]} y2={P(i + 1, 10).split(',')[1]} />
+            <line x1={P(0, i + 1).split(',')[0]} y1={P(0, i + 1).split(',')[1]} x2={P(10, i + 1).split(',')[0]} y2={P(10, i + 1).split(',')[1]} />
+          </g>
+        ))}
+
+        {/* water and the climate risk zone beside it */}
+        <polygon points={poly([0, 8.7], [10, 8.7], [10, 10], [0, 10])} fill="url(#cs-water)" />
+        <polyline className="wave" points={poly([0, 9.1], [10, 9.1])} fill="none" stroke="#fff" strokeOpacity="0.7" strokeWidth="1.2" strokeDasharray="10 8" />
+        <polyline className="wave slow" points={poly([0, 9.6], [10, 9.6])} fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="6 10" />
+        <polygon className="flood" points={poly([0, 6.9], [10, 6.9], [10, 8.7], [0, 8.7])} fill="url(#cs-hazard)" />
+        <polyline className="flowline" points={poly([0, 6.9], [10, 6.9])} fill="none" stroke="#FF7A4D" strokeWidth="1.5" strokeDasharray="5 6" />
+
+        {/* road */}
+        <polygon points={poly([0, 3.3], [10, 3.3], [10, 3.9], [0, 3.9])} fill="rgba(255,255,255,0.22)" />
+        <polyline points={poly([0, 3.6], [10, 3.6])} fill="none" stroke="rgba(10,6,20,0.8)" strokeDasharray="7 7" />
+
+        {/* established community */}
+        {existing.map((h, i) => <House key={'e' + i} u={h.u} v={h.v} s={0.75} />)}
+
+        {/* proposed development parcel */}
+        <polygon className="parcel" points={poly([2.5, 4.5], [7.8, 4.5], [7.8, 7.6], [2.5, 7.6])} fill="rgba(167,139,250,0.16)" stroke="#E4D9FF" strokeWidth="1.6" strokeDasharray="7 5" />
+        {proposed.map((h, i) => (
+          <House key={'p' + i} u={h.u} v={h.v} s={0.85} h={0.8} tone={h.r === 1 ? 'risk' : 'proposed'} delay={0.9 + i * 0.14} />
+        ))}
+        {proposed.filter((h) => h.r === 1).map((h, i) => {
+          const [x, y] = P(h.u + 0.4, h.v + 1.05).split(',')
+          return <ellipse key={'r' + i} className="ping" style={{ '--d': 2.4 + i * 0.35 + 's' }} cx={x} cy={y} rx="12" ry="6" fill="none" stroke="#FF7A4D" strokeWidth="2" />
+        })}
+      </g>
+
+      <Callout x={36} y={58} w={176} color="#A78BFA" label="Development" sub="Application in review" to={XY(4, 5.3)} delay={1.9}>
+        <path d="M7 3h7l5 5v13H7z M14 3v5h5" />
+      </Callout>
+      <Callout x={392} y={58} w={172} color="#8E6BD9" label="Secure systems" sub="Trusted information" to={XY(7.2, 4.9)} delay={2.5}>
+        <path d="M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6z M9 12l2.200 2.200L15.500 10" />
+      </Callout>
+      <Callout x={36} y={398} w={170} color="#FF7A4D" label="Climate risk" sub="Hazard information" to={XY(3.2, 8)} delay={2.2}>
+        <path d="M12 3l9 16H3z M12 10v4 M12 17h.010" />
+      </Callout>
+
+      <text x="564" y="436" textAnchor="end" className="svg-tag dim">A GROWING CARIBBEAN COMMUNITY</text>
+    </svg>
+  )
+}
