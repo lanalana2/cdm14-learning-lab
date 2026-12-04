@@ -2,7 +2,7 @@
 
 A modern, interactive presentation system for the CDM14 Digital Permitting Learning Lab session (December 8, 2026).
 
-Built with React + Vite + Tailwind CSS, deployed on Cloudflare Pages.
+Built with React + Vite + Tailwind CSS, deployed as a Cloudflare Worker with static assets (deploy command: npx wrangler deploy).
 
 ## Project Structure
 

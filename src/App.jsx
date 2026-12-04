@@ -1,52 +1,136 @@
-import { useEffect } from 'react'
-import { usePageStore } from './store/pageStore'
-import Layout from './components/Layout'
-import Home from './pages/Home'
-import Introduction from './pages/Introduction'
-import Challenge from './pages/Challenge'
-import Checkpoint1Header from './pages/Checkpoint1Header'
-import Checkpoint1Speaker from './pages/Checkpoint1Speaker'
-import Checkpoint1Content from './pages/Checkpoint1Content'
-import Checkpoint2Header from './pages/Checkpoint2Header'
-import Checkpoint2Speaker from './pages/Checkpoint2Speaker'
-import Checkpoint2Content from './pages/Checkpoint2Content'
-import Checkpoint3Header from './pages/Checkpoint3Header'
-import Checkpoint3Speaker from './pages/Checkpoint3Speaker'
-import Checkpoint3Content from './pages/Checkpoint3Content'
-import Questions from './pages/Questions'
-import Resources from './pages/Resources'
-import Closing from './pages/Closing'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { SCENES, STAGES, CHECKPOINTS } from './deck/scenes'
+import { LAYOUTS } from './deck/Scenes'
+import { Mark } from './deck/Visuals'
+
+const W = 1600
+const H = 900
+
+const readHash = () => {
+  const n = parseInt(window.location.hash.replace('#', ''), 10)
+  return Number.isFinite(n) && n >= 1 && n <= SCENES.length ? n - 1 : 0
+}
+
+function useScale() {
+  const [scale, setScale] = useState(1)
+  useEffect(() => {
+    const fit = () => setScale(Math.min(window.innerWidth / W, window.innerHeight / H))
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [])
+  return scale
+}
+
+function Road({ stageIndex }) {
+  const pct = (stageIndex / (STAGES.length - 1)) * 100
+  return (
+    <div className="road">
+      <div className="road-line"><div className="road-fill" style={{ width: pct + '%' }} /></div>
+      {STAGES.map((s, k) => (
+        <div
+          key={s.key}
+          className={`road-stop ${k < stageIndex ? 'done' : ''} ${k === stageIndex ? 'active' : ''}`}
+          style={{ left: (k / (STAGES.length - 1)) * 100 + '%' }}
+        >
+          <span className="road-node" />
+          <span className="road-label">{s.label}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
 
 export default function App() {
-  const { currentPage } = usePageStore()
+  const moderator = useMemo(() => new URLSearchParams(window.location.search).get('mode') === 'moderator', [])
+  const [index, setIndex] = useState(moderator ? readHash() : 0)
+  const [dir, setDir] = useState(1)
+  const [notes, setNotes] = useState(false)
+  const scale = useScale()
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    const isModerator = params.get('mode') === 'moderator'
-    usePageStore.setState({ isModeratorMode: isModerator })
+  const go = useCallback((next) => {
+    setIndex((cur) => {
+      const target = Math.max(0, Math.min(SCENES.length - 1, typeof next === 'function' ? next(cur) : next))
+      if (target !== cur) setDir(target > cur ? 1 : -1)
+      return target
+    })
   }, [])
 
-  const pageMap = {
-    home: <Home />,
-    introduction: <Introduction />,
-    challenge: <Challenge />,
-    checkpoint1header: <Checkpoint1Header />,
-    checkpoint1speaker: <Checkpoint1Speaker />,
-    checkpoint1content: <Checkpoint1Content />,
-    checkpoint2header: <Checkpoint2Header />,
-    checkpoint2speaker: <Checkpoint2Speaker />,
-    checkpoint2content: <Checkpoint2Content />,
-    checkpoint3header: <Checkpoint3Header />,
-    checkpoint3speaker: <Checkpoint3Speaker />,
-    checkpoint3content: <Checkpoint3Content />,
-    questions: <Questions />,
-    resources: <Resources />,
-    closing: <Closing />
-  }
+  useEffect(() => {
+    if (moderator) window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${index + 1}`)
+  }, [index, moderator])
+
+  useEffect(() => {
+    if (!moderator) return
+    const onKey = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      switch (e.key) {
+        case 'ArrowRight': case 'PageDown': case ' ': case 'Enter':
+          e.preventDefault(); go((c) => c + 1); break
+        case 'ArrowLeft': case 'PageUp': case 'Backspace':
+          e.preventDefault(); go((c) => c - 1); break
+        case 'Home': go(0); break
+        case 'End': go(SCENES.length - 1); break
+        case 'n': case 'N': setNotes((v) => !v); break
+        case 'f': case 'F':
+          if (document.fullscreenElement) document.exitFullscreen()
+          else document.documentElement.requestFullscreen?.()
+          break
+        default:
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [moderator, go])
+
+  const scene = SCENES[index]
+  const Layout = LAYOUTS[scene.layout]
+  const stageIndex = STAGES.findIndex((s) => s.key === scene.stage)
+  const accent = scene.cp ? CHECKPOINTS[scene.cp].accent : 'violet'
 
   return (
-    <Layout>
-      {pageMap[currentPage] || pageMap['home']}
-    </Layout>
+    <div className={`viewport accent-${accent}`}>
+      <div className="bg">
+        <div className="orb orb-a" />
+        <div className="orb orb-b" />
+        <div className="orb orb-c" />
+        <div className="gridlayer" />
+        <div className="vignette" />
+      </div>
+
+      <div className="stage" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+        <header className="topbar">
+          <div className="brand">
+            <Mark />
+            <span className="brand-name">CDM14 Learning Lab</span>
+            <span className="brand-sep" />
+            <span className="brand-title">Digital Permitting for Risk Reduction: Planning at Speed</span>
+          </div>
+        </header>
+
+        <div key={'sweep' + index} className={`sweep ${dir > 0 ? 'fwd' : 'back'}`} />
+        <main key={scene.id} className={`scene layout-${scene.layout} ${dir > 0 ? 'fwd' : 'back'}`}>
+          <Layout scene={scene} />
+        </main>
+
+        <Road stageIndex={stageIndex} />
+      </div>
+
+      {moderator && (
+        <div className="controls">
+          <button onClick={() => setNotes((v) => !v)} title="Moderator cue (N)" className={notes ? 'on' : ''}>Cue</button>
+          <button onClick={() => go((c) => c - 1)} disabled={index === 0} title="Previous (Left arrow)">&#8592;</button>
+          <span className="count">{index + 1} / {SCENES.length}</span>
+          <button onClick={() => go((c) => c + 1)} disabled={index === SCENES.length - 1} title="Next (Right arrow)">&#8594;</button>
+        </div>
+      )}
+      {moderator && notes && (
+        <div className="cue">
+          <span className="cue-label">Moderator cue</span>
+          <p>{scene.cue}</p>
+          {SCENES[index + 1] && <p className="cue-next">Next: {SCENES[index + 1].cue}</p>}
+        </div>
+      )}
+    </div>
   )
 }

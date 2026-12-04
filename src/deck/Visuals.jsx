@@ -1,0 +1,242 @@
+// Inline SVG visuals. One recurring image, the proposed development, carries the story
+// from proposal, through review and risk, to secure systems.
+
+const COLS = [60, 138, 216, 330, 408, 486]
+const ROWS = [56, 122, 226, 292]
+const LOTS = ROWS.flatMap((y, r) => COLS.map((x, c) => ({ x, y, r, c, n: r * 6 + c })))
+
+export function SitePlan({ variant = 'proposal' }) {
+  const risk = variant === 'risk'
+  return (
+    <svg className="visual siteplan" viewBox="0 0 600 480" role="img" aria-label="Plan of the proposed housing development">
+      <defs>
+        <linearGradient id="sp-frame" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="rgba(255,255,255,0.10)" />
+          <stop offset="1" stopColor="rgba(255,255,255,0.02)" />
+        </linearGradient>
+        <linearGradient id="sp-river" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#3FD0C0" stopOpacity="0.15" />
+          <stop offset="0.5" stopColor="#3FD0C0" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#3FD0C0" stopOpacity="0.15" />
+        </linearGradient>
+        <radialGradient id="sp-flood" cx="0.5" cy="1" r="0.9">
+          <stop offset="0" stopColor="#FF7A4D" stopOpacity="0.55" />
+          <stop offset="0.6" stopColor="#FF7A4D" stopOpacity="0.18" />
+          <stop offset="1" stopColor="#FF7A4D" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="sp-scan" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset="1" stopColor="#C9B8F0" stopOpacity="0.35" />
+        </linearGradient>
+        <clipPath id="sp-clip"><rect x="14" y="14" width="572" height="452" rx="22" /></clipPath>
+      </defs>
+
+      <rect x="14" y="14" width="572" height="452" rx="22" fill="url(#sp-frame)" stroke="rgba(255,255,255,0.18)" />
+      <g clipPath="url(#sp-clip)">
+        {/* fine survey grid */}
+        {Array.from({ length: 14 }).map((_, i) => (
+          <line key={'v' + i} x1={40 + i * 40} y1="14" x2={40 + i * 40} y2="466" stroke="rgba(255,255,255,0.05)" />
+        ))}
+        {Array.from({ length: 11 }).map((_, i) => (
+          <line key={'h' + i} x1="14" y1={40 + i * 40} x2="586" y2={40 + i * 40} stroke="rgba(255,255,255,0.05)" />
+        ))}
+
+        {/* river */}
+        <path d="M-10 398 C 110 366, 190 452, 320 428 S 520 372, 610 412" fill="none" stroke="url(#sp-river)" strokeWidth="30" strokeLinecap="round" />
+        <path className="draw" style={{ '--len': 700, '--d': '0.2s' }} d="M-10 398 C 110 366, 190 452, 320 428 S 520 372, 610 412" fill="none" stroke="#3FD0C0" strokeOpacity="0.7" strokeWidth="1.5" />
+
+        {/* flood and risk layer */}
+        {risk && (
+          <g>
+            <path className="flood" d="M14 300 C 120 270, 200 330, 320 318 S 500 262, 586 300 L586 466 L14 466 Z" fill="url(#sp-flood)" />
+            <path className="lot" style={{ '--d': '0.9s' }} d="M14 300 C 120 270, 200 330, 320 318 S 500 262, 586 300" fill="none" stroke="#FF7A4D" strokeWidth="1.5" strokeDasharray="6 6" strokeOpacity="0.9" />
+          </g>
+        )}
+
+        {/* roads */}
+        <path className="draw" style={{ '--len': 560, '--d': '0.1s' }} d="M30 196 H570" stroke="rgba(255,255,255,0.35)" strokeWidth="10" strokeLinecap="round" fill="none" />
+        <path className="draw" style={{ '--len': 330, '--d': '0.3s' }} d="M296 40 V356" stroke="rgba(255,255,255,0.35)" strokeWidth="10" strokeLinecap="round" fill="none" />
+        <path d="M30 196 H570" stroke="rgba(10,6,20,0.9)" strokeWidth="1" strokeDasharray="8 8" fill="none" />
+
+        {/* lots */}
+        {LOTS.map((l) => {
+          const flagged = risk && l.r === 3
+          return (
+            <g key={l.n} className="lot" style={{ '--d': 0.5 + l.n * 0.045 + 's' }}>
+              <rect
+                x={l.x} y={l.y} width="58" height="50" rx="6"
+                fill={flagged ? 'rgba(255,122,77,0.22)' : 'rgba(167,139,250,0.14)'}
+                stroke={flagged ? '#FF7A4D' : 'rgba(201,184,240,0.75)'}
+                strokeWidth="1.2"
+              />
+              <path
+                d={`M${l.x + 17} ${l.y + 30} v-9 l12 -9 l12 9 v9 z`}
+                fill="none"
+                stroke={flagged ? '#FFB199' : 'rgba(255,255,255,0.7)'}
+                strokeWidth="1.2" strokeLinejoin="round"
+              />
+            </g>
+          )
+        })}
+
+        {risk && [[110, 330], [245, 345], [440, 322]].map(([x, y], i) => (
+          <g key={i}>
+            <circle cx={x} cy={y} r="5" fill="#FF7A4D" />
+            <circle className="ping" style={{ '--d': i * 0.5 + 's' }} cx={x} cy={y} r="5" fill="none" stroke="#FF7A4D" strokeWidth="1.5" />
+          </g>
+        ))}
+
+        {!risk && <rect className="scan" x="14" y="-120" width="572" height="120" fill="url(#sp-scan)" />}
+      </g>
+
+      <text x="36" y="42" className="svg-tag">{risk ? 'CLIMATE RISK LAYER' : 'PROPOSED HOUSING DEVELOPMENT'}</text>
+      <text x="564" y="42" textAnchor="end" className="svg-tag dim">{risk ? 'HOTSPOTS IDENTIFIED' : '24 LOTS'}</text>
+    </svg>
+  )
+}
+
+export function Pipeline() {
+  const nodes = [
+    { x: 70, label: 'Digital', label2: 'submission' },
+    { x: 300, label: 'Multi-agency', label2: 'review' },
+    { x: 530, label: 'Tracking', label2: '' }
+  ]
+  return (
+    <svg className="visual pipeline" viewBox="0 0 600 480" role="img" aria-label="The application moving through digital submission, multi-agency review and tracking">
+      <defs>
+        <linearGradient id="pl-frame" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="rgba(255,255,255,0.10)" />
+          <stop offset="1" stopColor="rgba(255,255,255,0.02)" />
+        </linearGradient>
+        <linearGradient id="pl-line" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#A78BFA" />
+          <stop offset="1" stopColor="#E9DDFF" />
+        </linearGradient>
+      </defs>
+      <rect x="14" y="14" width="572" height="452" rx="22" fill="url(#pl-frame)" stroke="rgba(255,255,255,0.18)" />
+      <text x="36" y="42" className="svg-tag">APPLICATION IN PROGRESS</text>
+      <text x="564" y="42" textAnchor="end" className="svg-tag dim">SINGLE WINDOW</text>
+
+      {/* agency branches */}
+      {[150, 240, 330].map((y, i) => (
+        <g key={y}>
+          <path className="draw" style={{ '--len': 520, '--d': 0.3 + i * 0.15 + 's' }}
+            d={`M70 240 C 150 240, 170 ${y}, 250 ${y} H350 C 430 ${y}, 450 240, 530 240`}
+            fill="none" stroke="rgba(201,184,240,0.45)" strokeWidth="1.5" />
+          <g className="lot" style={{ '--d': 0.8 + i * 0.15 + 's' }}>
+            <rect x="252" y={y - 22} width="96" height="44" rx="10" fill="rgba(167,139,250,0.16)" stroke="rgba(201,184,240,0.8)" />
+            <text x="300" y={y + 5} textAnchor="middle" className="svg-label">Agency {i + 1}</text>
+          </g>
+          <circle r="5" fill="#fff">
+            <animateMotion dur="4.5s" begin={1.4 + i * 0.5 + 's'} repeatCount="indefinite"
+              path={`M70 240 C 150 240, 170 ${y}, 250 ${y} H350 C 430 ${y}, 450 240, 530 240`} />
+          </circle>
+        </g>
+      ))}
+
+      {[nodes[0], nodes[2]].map((n, i) => (
+        <g key={n.x} className="lot" style={{ '--d': 0.2 + i * 0.9 + 's' }}>
+          <circle cx={n.x} cy="240" r="30" fill="rgba(10,6,20,0.85)" stroke="url(#pl-line)" strokeWidth="2" />
+          <circle className="ping" cx={n.x} cy="240" r="30" fill="none" stroke="#A78BFA" strokeWidth="1.5" style={{ '--d': i * 0.8 + 's' }} />
+          {i === 0 ? (
+            <path d={`M${n.x - 9} 228 h12 l6 6 v18 h-18 z M${n.x + 3} 228 v6 h6`} fill="none" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
+          ) : (
+            <path d={`M${n.x - 11} 240 l7 8 l15 -16`} fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          )}
+        </g>
+      ))}
+
+      <text x="70" y="300" textAnchor="middle" className="svg-label strong">Digital</text>
+      <text x="70" y="320" textAnchor="middle" className="svg-label strong">submission</text>
+      <text x="300" y="400" textAnchor="middle" className="svg-label strong">Review across agencies</text>
+      <text x="530" y="300" textAnchor="middle" className="svg-label strong">Tracking</text>
+    </svg>
+  )
+}
+
+export function SecureNet() {
+  const nodes = [
+    { x: 120, y: 130, a: 'Permitting', b: 'system' },
+    { x: 480, y: 130, a: 'Risk', b: 'information' },
+    { x: 300, y: 400, a: 'Reviewing', b: 'agencies' }
+  ]
+  return (
+    <svg className="visual securenet" viewBox="0 0 600 480" role="img" aria-label="Connected digital systems protected by safeguards">
+      <defs>
+        <linearGradient id="sn-frame" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="rgba(255,255,255,0.10)" />
+          <stop offset="1" stopColor="rgba(255,255,255,0.02)" />
+        </linearGradient>
+        <linearGradient id="sn-shield" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FFB199" />
+          <stop offset="1" stopColor="#FF7A4D" />
+        </linearGradient>
+        <radialGradient id="sn-glow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#FF7A4D" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#FF7A4D" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect x="14" y="14" width="572" height="452" rx="22" fill="url(#sn-frame)" stroke="rgba(255,255,255,0.18)" />
+      <text x="36" y="42" className="svg-tag">CONNECTED SYSTEMS</text>
+      <text x="564" y="42" textAnchor="end" className="svg-tag dim">SAFEGUARDS ACTIVE</text>
+
+      <circle cx="300" cy="236" r="150" fill="url(#sn-glow)" />
+      <circle className="orbit" cx="300" cy="236" r="96" fill="none" stroke="rgba(255,177,153,0.5)" strokeWidth="1.2" strokeDasharray="4 10" />
+      <circle className="orbit rev" cx="300" cy="236" r="124" fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1" strokeDasharray="2 12" />
+
+      {nodes.map((n, i) => (
+        <g key={i}>
+          <path className="flowline" d={`M${n.x} ${n.y} L300 236`} stroke="rgba(255,177,153,0.7)" strokeWidth="1.5" strokeDasharray="5 7" fill="none" />
+          <g className="lot" style={{ '--d': 0.4 + i * 0.2 + 's' }}>
+            <rect x={n.x - 62} y={n.y - 30} width="124" height="60" rx="12" fill="rgba(10,6,20,0.88)" stroke="rgba(255,177,153,0.75)" />
+            <text x={n.x} y={n.y - 3} textAnchor="middle" className="svg-label strong">{n.a}</text>
+            <text x={n.x} y={n.y + 16} textAnchor="middle" className="svg-label strong">{n.b}</text>
+          </g>
+        </g>
+      ))}
+
+      <g className="lot" style={{ '--d': '0.9s' }}>
+        <path d="M300 178 l46 16 v40 c0 34 -22 54 -46 64 c-24 -10 -46 -30 -46 -64 v-40 z" fill="rgba(10,6,20,0.92)" stroke="url(#sn-shield)" strokeWidth="2.5" strokeLinejoin="round" />
+        <rect x="285" y="232" width="30" height="24" rx="5" fill="url(#sn-shield)" />
+        <path d="M291 232 v-8 a9 9 0 0 1 18 0 v8" fill="none" stroke="url(#sn-shield)" strokeWidth="3" />
+      </g>
+    </svg>
+  )
+}
+
+export function Mark({ size = 26 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+      <defs>
+        <linearGradient id="mk" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#E9DDFF" />
+          <stop offset="1" stopColor="#8E6BD9" />
+        </linearGradient>
+      </defs>
+      <path d="M16 2 L30 16 L16 30 L2 16 Z" fill="none" stroke="url(#mk)" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M10.5 16.5 l4 4 l7.5 -8.5" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+const ICON_PATHS = {
+  permit: 'M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6',
+  risk: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  shield: 'M12 3l8 3v6c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V6z M9 12l2.200 2.200L15.500 10',
+  speed: 'M4 14a8 8 0 1 1 16 0 M12 14l4-5 M3 18h18',
+  eye: 'M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  layers: 'M12 3l9 5-9 5-9-5z M3 13l9 5 9-5 M3 17l9 5 9-5',
+  chat: 'M4 5h16v11H9l-5 4z M8 9h8 M8 12h5',
+  screen: 'M3 4h18v12H3z M8 20h8 M12 16v4',
+  route: 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M8 17h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8',
+  flag: 'M5 21V4 M5 4h12l-2 4 2 4H5',
+  link: 'M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1 M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1'
+}
+
+export function Icon({ name, size = 28 }) {
+  return (
+    <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={ICON_PATHS[name]} />
+    </svg>
+  )
+}
