@@ -1,6 +1,9 @@
+name = "cdm14-learning-lab"
+type = "javascript"
+
 [build]
 command = "npm run build"
 cwd = "./"
 
-[env.production]
-pages_build_output_dir = "dist"
+[pages]
+build_output_dir = "dist"
