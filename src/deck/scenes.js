@@ -36,6 +36,8 @@ export const CHECKPOINTS = {
     talk: 'Digital Permitting for Planning at Speed: Efficient and Transparent Review Systems',
     mode: 'Live demonstration',
     modeDetail: "Guyana's Single Window system",
+    deckUrl: '/checkpoint-1/',
+    deckLabel: 'Open the CH&PA presentation',
     lead: 'Following the application through the Single Window system',
     points: [
       'How an application moves through digital submission, review and tracking, and how this streamlines processing',

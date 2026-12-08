@@ -318,3 +318,8 @@ path.flowline { animation: dash 1.4s linear infinite; }
 .car-dot span { position: absolute; inset: 0; background: var(--violet); transform-origin: left; animation: fill linear both; }
 @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .car-note { margin-left: 18px; font-size: 18px; color: var(--lilac); }
+
+/* Checkpoint 1: button to open the CH&PA presentation */
+.deck-btn { display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; margin-top: 14px; padding: 14px 22px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), #C2452F); color: #fff; font-family: var(--display); font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; box-shadow: 0 16px 34px -16px rgba(0,0,0,.55); cursor: pointer; }
+.deck-btn svg { width: 20px; height: 20px; transition: transform .2s; }
+.deck-btn:hover svg { transform: translateX(4px); }
