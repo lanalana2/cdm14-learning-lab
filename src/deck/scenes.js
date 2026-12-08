@@ -8,7 +8,6 @@ import qrIdb from '../assets/qr/idb.png'
 import qrCdema from '../assets/qr/cdema.png'
 import qrHot from '../assets/qr/hot.png'
 import qrGfdrr from '../assets/qr/gfdrr.png'
-import logoImpacs from '../assets/logos/impacs-std.png'
 
 // Storyboard for the Learning Lab. Content is drawn from the session concept note.
 // Each scene has: stage (position on the road), layout, content and a moderator cue.
@@ -120,7 +119,7 @@ export const MODERATOR = {
 // Partner resources, each with a QR code to its website.
 export const RESOURCES = [
   { name: 'Caribbean Community Climate Change Centre', short: 'CCCCC', text: 'Strategic Tool for Assessing Risks (STAR) and climate risk information', url: 'caribbeanclimate.org', qr: qrCcccc },
-  { name: 'CARICOM Implementation Agency for Crime and Security', short: 'CARICOM IMPACS', text: 'Regional cybersecurity resources, expertise and support', url: 'caricomimpacs.org', qr: qrImpacs, logo: logoImpacs },
+  { name: 'CARICOM Implementation Agency for Crime and Security', short: 'CARICOM IMPACS', text: 'Regional cybersecurity resources, expertise and support', url: 'caricomimpacs.org', qr: qrImpacs },
   { name: 'Inter-American Development Bank', short: 'IDB RiskHUB', text: 'Open data, models and tools for disaster risk analysis in Latin America and the Caribbean', url: 'riskhub.iadb.org', qr: qrIdb },
   { name: 'Caribbean Disaster Emergency Management Agency', short: 'CDEMA GeoCRIS', text: 'Geospatial risk data through the Caribbean Risk Information System (CRIS)', url: 'cdema.org/cris', qr: qrCdema },
   { name: 'Humanitarian OpenStreetMap Team', short: 'HOT', text: 'Open mapping and map data that support disaster management and risk reduction', url: 'hotosm.org', qr: qrHot },
