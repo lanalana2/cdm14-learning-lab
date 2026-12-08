@@ -9,6 +9,7 @@ import qrIdb from '../assets/qr/idb.png'
 import qrCdema from '../assets/qr/cdema.png'
 import qrHot from '../assets/qr/hot.png'
 import qrGfdrr from '../assets/qr/gfdrr.png'
+import qrCdb from '../assets/qr/cdb.png'
 import logoChpa from '../assets/logos/chpa.png'
 import logoImpacs from '../assets/logos/impacs.png'
 
@@ -116,7 +117,7 @@ export const MODERATOR = {
   role2: 'Company Secretary, Guyana Drone Operators Association'
 }
 
-// Partner resources. Entries with a qr have a real QR code and website; the rest are placeholders to be confirmed.
+// Partner resources, each with a QR code to its website.
 export const RESOURCES = [
   { name: 'Central Housing and Planning Authority', short: 'CH&PA', text: 'Guyana\'s Single Window planning and development approval system', url: 'chpa.gov.gy/single-window', qr: qrChpa, logo: logoChpa },
   { name: 'Caribbean Community Climate Change Centre', short: 'CCCCC', text: 'Strategic Tool for Assessing Risks (STAR) and climate risk information', url: 'caribbeanclimate.bz', qr: qrCcccc },
@@ -125,9 +126,7 @@ export const RESOURCES = [
   { name: 'Caribbean Disaster Emergency Management Agency', short: 'CDEMA GeoCRIS', text: 'Geospatial risk data through the Caribbean Risk Information System (CRIS)', url: 'cdema.org/cris', qr: qrCdema },
   { name: 'Humanitarian OpenStreetMap Team', short: 'HOT', text: 'Open mapping and map data that support disaster management and risk reduction', url: 'hotosm.org', qr: qrHot },
   { name: 'Global Facility for Disaster Reduction and Recovery', short: 'GFDRR', text: 'Knowledge, funding and technical assistance to understand and reduce risk from natural hazards and climate change', url: 'gfdrr.org/en', qr: qrGfdrr },
-  { name: 'Caribbean Development Bank', short: 'CDB', text: 'Partner programmes and resources' },
-  { name: 'European Union', short: 'EU', text: 'Partner programmes and resources' },
-  { name: 'UK Foreign, Commonwealth & Development Office', short: 'FCDO', text: 'Partner programmes and resources' }
+  { name: 'Caribbean Development Bank', short: 'CDB', text: 'Investment in the economic and social development of its Borrowing Member Countries', url: 'caribank.org', qr: qrCdb }
 ]
 
 export const PHOTOS = [kimberly, albert, candy, julian]
