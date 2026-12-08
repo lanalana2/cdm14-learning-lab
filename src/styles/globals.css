@@ -334,10 +334,16 @@ path.flowline { animation: dash 1.4s linear infinite; }
 .res-logo { display: grid; place-items: center; height: 48px; padding: 5px 10px; border-radius: 10px; background: #fff; }
 .res-logo img { height: 38px; width: auto; max-width: 110px; object-fit: contain; }
 
-/* Branding: CDM14 conference logo and presenting agencies */
-.cdm-chip { display: grid; place-items: center; height: 46px; padding: 4px 10px; border-radius: 10px; background: #fff; }
-.cdm-chip img { height: 38px; width: auto; max-width: 120px; object-fit: contain; }
-.partners { display: flex; align-items: center; gap: 8px; margin-left: 18px; padding-left: 18px; border-left: 1px solid rgba(255,255,255,0.28); }
-.partner-chip { display: grid; place-items: center; height: 46px; min-width: 46px; padding: 4px 8px; border-radius: 10px; background: #fff; box-shadow: 0 8px 20px -12px rgba(0,0,0,0.6); }
-.partner-chip img { height: 38px; width: auto; max-width: 90px; object-fit: contain; }
-.partner-chip b { font: 800 15px var(--display); letter-spacing: 0.04em; color: #0B6E69; padding: 0 4px; }
+/* Branding: CDM14 conference logo and presenting agencies, set in soft glass capsules */
+.cdm-chip, .partners { position: relative; background: linear-gradient(180deg, rgba(255,255,255,0.97), rgba(238,232,252,0.9)); box-shadow: 0 0 0 1px rgba(255,255,255,0.45), inset 0 1px 0 #fff, inset 0 -6px 14px -8px rgba(142,107,217,0.35), 0 12px 30px -14px rgba(142,107,217,0.85), 0 0 34px -10px rgba(167,139,250,0.55); }
+.cdm-chip { display: grid; place-items: center; height: 48px; padding: 4px 16px; border-radius: 999px; }
+.cdm-chip img { height: 36px; width: auto; max-width: 120px; object-fit: contain; }
+.partners { display: flex; align-items: center; height: 48px; margin-left: 34px; padding: 0 8px; border-radius: 999px; }
+.partners::before { content: ''; position: absolute; left: -17px; top: 13px; bottom: 13px; width: 1px; background: rgba(255,255,255,0.28); }
+.partner-chip { display: grid; place-items: center; height: 48px; padding: 0 12px; background: none; box-shadow: none; border-radius: 0; }
+.partner-chip + .partner-chip { border-left: 1px solid rgba(59,42,107,0.14); }
+.partner-chip img { height: 36px; width: auto; max-width: 88px; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(30,20,60,0.18)); }
+.partner-chip b { font: 800 15px var(--display); letter-spacing: 0.06em; color: #0B6E69; }
+.res-logo { display: grid; place-items: center; width: 58px; height: 58px; padding: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0%, #F3EEFF 70%, #E3D9FA 100%); box-shadow: 0 0 0 1px rgba(255,255,255,0.5), 0 0 0 5px rgba(167,139,250,0.16), 0 12px 26px -12px rgba(142,107,217,0.9); }
+.res-logo img { height: 40px; width: 40px; max-width: none; object-fit: contain; }
+.res-card .qr-real { box-shadow: 0 0 0 1px rgba(255,255,255,0.4), 0 0 0 6px rgba(167,139,250,0.14), 0 18px 40px -18px rgba(142,107,217,0.9); }
