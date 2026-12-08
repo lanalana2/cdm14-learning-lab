@@ -227,7 +227,7 @@ function CpPresenter({ scene }) {
           <div><strong>{c.mode}</strong><em>{c.modeDetail}</em></div>
         </R>
         {c.deckUrl && (
-          <R i={6} as="a" href={c.deckUrl} className="deck-btn">
+          <R i={6} as="a" href={c.deckUrl} className="deck-btn" {...(c.deckExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
             <span>{c.deckLabel}</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
           </R>

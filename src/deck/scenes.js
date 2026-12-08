@@ -99,6 +99,9 @@ export const CHECKPOINTS = {
     talk: 'Safe and Trusted Digital Systems: Securing Risk-Informed Planning',
     mode: 'Regional perspective',
     modeDetail: 'Cybersecurity and digital resilience',
+    deckUrl: 'https://cdemabb-my.sharepoint.com/:p:/g/personal/allana_walters_cdema_org/IQAGJWRLiTypQJ1V7kjo9lcVAckDA56W76rRtMLP5KoyRg4?e=gGbcXO',
+    deckLabel: 'Open the CARICOM IMPACS presentation',
+    deckExternal: true,
     lead: 'Safeguarding the systems demonstrated in Checkpoints 1 and 2',
     points: [
       'Key vulnerabilities affecting the security, integrity and reliability of digital government, risk-information and planning systems',
