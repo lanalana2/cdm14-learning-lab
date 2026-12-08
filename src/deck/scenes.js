@@ -9,7 +9,6 @@ import qrIdb from '../assets/qr/idb.png'
 import qrCdema from '../assets/qr/cdema.png'
 import qrHot from '../assets/qr/hot.png'
 import qrGfdrr from '../assets/qr/gfdrr.png'
-import qrCdb from '../assets/qr/cdb.png'
 import logoChpa from '../assets/logos/chpa.png'
 import logoImpacs from '../assets/logos/impacs.png'
 
@@ -125,8 +124,7 @@ export const RESOURCES = [
   { name: 'Inter-American Development Bank', short: 'IDB RiskHUB', text: 'Open data, models and tools for disaster risk analysis in Latin America and the Caribbean', url: 'riskhub.iadb.org', qr: qrIdb },
   { name: 'Caribbean Disaster Emergency Management Agency', short: 'CDEMA GeoCRIS', text: 'Geospatial risk data through the Caribbean Risk Information System (CRIS)', url: 'cdema.org/cris', qr: qrCdema },
   { name: 'Humanitarian OpenStreetMap Team', short: 'HOT', text: 'Open mapping and map data that support disaster management and risk reduction', url: 'hotosm.org', qr: qrHot },
-  { name: 'Global Facility for Disaster Reduction and Recovery', short: 'GFDRR', text: 'Knowledge, funding and technical assistance to understand and reduce risk from natural hazards and climate change', url: 'gfdrr.org/en', qr: qrGfdrr },
-  { name: 'Caribbean Development Bank', short: 'CDB', text: 'Investment in the economic and social development of its Borrowing Member Countries', url: 'caribank.org', qr: qrCdb }
+  { name: 'Global Facility for Disaster Reduction and Recovery', short: 'GFDRR', text: 'Knowledge, funding and technical assistance to understand and reduce risk from natural hazards and climate change', url: 'gfdrr.org/en', qr: qrGfdrr }
 ]
 
 export const PHOTOS = [kimberly, albert, candy, julian]
