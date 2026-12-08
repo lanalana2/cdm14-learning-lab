@@ -293,11 +293,14 @@ function Resources() {
       <div className="carousel" key={page}>
         {RES_PAGES[page].map((r, k) => (
           <div key={r.short} className="glass res-card rv" style={{ '--i': k }}>
-            <QrPlaceholder />
-            <span className="ph-note">Placeholder QR code</span>
-            <strong>{r.short}</strong>
+            {r.qr ? <img className="qr qr-real" src={r.qr} alt={`QR code to ${r.url}`} /> : <QrPlaceholder />}
+            {r.qr ? <span className="res-url">{r.url}</span> : <span className="ph-note">Placeholder QR code</span>}
+            <div className="res-id">
+              {r.logo && <span className="res-logo"><img src={r.logo} alt={`${r.short} logo`} /></span>}
+              <strong>{r.short}</strong>
+            </div>
             <em>{r.name}</em>
-            <span>{r.text}</span>
+            <span className="res-text">{r.text}</span>
           </div>
         ))}
       </div>

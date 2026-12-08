@@ -2,6 +2,13 @@ import albert from '../assets/albert.jpg'
 import candy from '../assets/candy.jpg'
 import kimberly from '../assets/kimberly.jpg'
 import julian from '../assets/julian.jpg'
+import qrChpa from '../assets/qr/chpa.png'
+import qrCcccc from '../assets/qr/ccccc.png'
+import qrImpacs from '../assets/qr/impacs.png'
+import qrIdb from '../assets/qr/idb.png'
+import qrCdema from '../assets/qr/cdema.png'
+import logoChpa from '../assets/logos/chpa.png'
+import logoImpacs from '../assets/logos/impacs.png'
 
 // Storyboard for the Learning Lab. Content is drawn from the session concept note.
 // Each scene has: stage (position on the road), layout, content and a moderator cue.
@@ -107,13 +114,13 @@ export const MODERATOR = {
   role2: 'Company Secretary, Guyana Drone Operators Association'
 }
 
-// Partner resources from the concept note. Links and QR codes to be confirmed with each partner.
+// Partner resources. Entries with a qr have a real QR code and website; the rest are placeholders to be confirmed.
 export const RESOURCES = [
-  { name: 'Central Housing and Planning Authority', short: 'CH&PA', text: 'Guyana\'s Single Window planning and development approval system' },
-  { name: 'Caribbean Community Climate Change Centre', short: 'CCCCC', text: 'Strategic Tool for Assessing Risks (STAR) and climate risk information' },
-  { name: 'CARICOM Implementation Agency for Crime and Security', short: 'CARICOM IMPACS', text: 'Regional cybersecurity resources, expertise and support' },
-  { name: 'Caribbean Disaster Emergency Management Agency', short: 'CDEMA', text: 'Partner programmes and resources' },
-  { name: 'Inter-American Development Bank', short: 'IDB', text: 'Partner programmes and resources' },
+  { name: 'Central Housing and Planning Authority', short: 'CH&PA', text: 'Guyana\'s Single Window planning and development approval system', url: 'chpa.gov.gy/single-window', qr: qrChpa, logo: logoChpa },
+  { name: 'Caribbean Community Climate Change Centre', short: 'CCCCC', text: 'Strategic Tool for Assessing Risks (STAR) and climate risk information', url: 'caribbeanclimate.bz', qr: qrCcccc },
+  { name: 'CARICOM Implementation Agency for Crime and Security', short: 'CARICOM IMPACS', text: 'Regional cybersecurity resources, expertise and support', url: 'caricomimpacs.org', qr: qrImpacs, logo: logoImpacs },
+  { name: 'Inter-American Development Bank', short: 'IDB RiskHUB', text: 'Open data, models and tools for disaster risk analysis in Latin America and the Caribbean', url: 'riskhub.iadb.org', qr: qrIdb },
+  { name: 'Caribbean Disaster Emergency Management Agency', short: 'CDEMA GeoCRIS', text: 'Geospatial risk data through the Caribbean Risk Information System (CRIS)', url: 'cdema.org/cris', qr: qrCdema },
   { name: 'Caribbean Development Bank', short: 'CDB', text: 'Partner programmes and resources' },
   { name: 'European Union', short: 'EU', text: 'Partner programmes and resources' },
   { name: 'UK Foreign, Commonwealth & Development Office', short: 'FCDO', text: 'Partner programmes and resources' }
