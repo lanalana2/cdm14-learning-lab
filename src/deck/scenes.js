@@ -2,14 +2,12 @@ import albert from '../assets/albert.jpg'
 import candy from '../assets/candy.jpg'
 import kimberly from '../assets/kimberly.jpg'
 import julian from '../assets/julian.jpg'
-import qrChpa from '../assets/qr/chpa.png'
 import qrCcccc from '../assets/qr/ccccc.png'
 import qrImpacs from '../assets/qr/impacs.png'
 import qrIdb from '../assets/qr/idb.png'
 import qrCdema from '../assets/qr/cdema.png'
 import qrHot from '../assets/qr/hot.png'
 import qrGfdrr from '../assets/qr/gfdrr.png'
-import logoChpa from '../assets/logos/chpa.png'
 import logoImpacs from '../assets/logos/impacs-std.png'
 
 // Storyboard for the Learning Lab. Content is drawn from the session concept note.
@@ -121,7 +119,6 @@ export const MODERATOR = {
 
 // Partner resources, each with a QR code to its website.
 export const RESOURCES = [
-  { name: 'Central Housing and Planning Authority', short: 'CH&PA', text: 'Guyana\'s Single Window planning and development approval system', url: 'chpa.gov.gy/single-window', qr: qrChpa, logo: logoChpa },
   { name: 'Caribbean Community Climate Change Centre', short: 'CCCCC', text: 'Strategic Tool for Assessing Risks (STAR) and climate risk information', url: 'caribbeanclimate.bz', qr: qrCcccc },
   { name: 'CARICOM Implementation Agency for Crime and Security', short: 'CARICOM IMPACS', text: 'Regional cybersecurity resources, expertise and support', url: 'caricomimpacs.org', qr: qrImpacs, logo: logoImpacs },
   { name: 'Inter-American Development Bank', short: 'IDB RiskHUB', text: 'Open data, models and tools for disaster risk analysis in Latin America and the Caribbean', url: 'riskhub.iadb.org', qr: qrIdb },
