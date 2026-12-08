@@ -347,3 +347,5 @@ path.flowline { animation: dash 1.4s linear infinite; }
 .res-logo { display: grid; place-items: center; width: 58px; height: 58px; padding: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0%, #F3EEFF 70%, #E3D9FA 100%); box-shadow: 0 0 0 1px rgba(255,255,255,0.5), 0 0 0 5px rgba(167,139,250,0.16), 0 12px 26px -12px rgba(142,107,217,0.9); }
 .res-logo img { height: 40px; width: 40px; max-width: none; object-fit: contain; }
 .res-card .qr-real { box-shadow: 0 0 0 1px rgba(255,255,255,0.4), 0 0 0 6px rgba(167,139,250,0.14), 0 18px 40px -18px rgba(142,107,217,0.9); }
+
+.partner-chip.wide img { max-width: 150px; height: 34px; }

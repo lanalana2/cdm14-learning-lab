@@ -4,11 +4,12 @@ import { LAYOUTS } from './deck/Scenes'
 import { Mark } from './deck/Visuals'
 import logoChpa from './assets/logos/chpa.png'
 import logoImpacs from './assets/logos/impacs-std.png'
+import logoCcccc from './assets/logos/ccccc-full.png'
 
 const CDM_LOGO = 'https://cdmconference.com/wp-content/uploads/2026/03/CDM-Checkpoint-logo-colour.png'
 const PARTNERS = [
   { name: 'Central Housing and Planning Authority (CH&PA)', logo: logoChpa },
-  { name: 'Caribbean Community Climate Change Centre (CCCCC)', text: 'CCCCC' },
+  { name: 'Caribbean Community Climate Change Centre (CCCCC)', logo: logoCcccc, wide: true },
   { name: 'CARICOM Implementation Agency for Crime and Security (CARICOM IMPACS)', logo: logoImpacs }
 ]
 
@@ -143,7 +144,7 @@ export default function App() {
           </div>
           <div className="partners" aria-label="Presenting agencies">
             {PARTNERS.map((p) => (
-              <span key={p.name} className="partner-chip" title={p.name}>
+              <span key={p.name} className={`partner-chip ${p.wide ? 'wide' : ''}`} title={p.name}>
                 {p.logo ? <img src={p.logo} alt={p.name} /> : <b>{p.text}</b>}
               </span>
             ))}
