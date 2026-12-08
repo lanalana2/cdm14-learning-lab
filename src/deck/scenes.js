@@ -10,7 +10,7 @@ import qrCdema from '../assets/qr/cdema.png'
 import qrHot from '../assets/qr/hot.png'
 import qrGfdrr from '../assets/qr/gfdrr.png'
 import logoChpa from '../assets/logos/chpa.png'
-import logoImpacs from '../assets/logos/impacs.png'
+import logoImpacs from '../assets/logos/impacs-std.png'
 
 // Storyboard for the Learning Lab. Content is drawn from the session concept note.
 // Each scene has: stage (position on the road), layout, content and a moderator cue.

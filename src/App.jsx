@@ -2,6 +2,21 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { SCENES, STAGES, CHECKPOINTS, PHOTOS } from './deck/scenes'
 import { LAYOUTS } from './deck/Scenes'
 import { Mark } from './deck/Visuals'
+import logoChpa from './assets/logos/chpa.png'
+import logoImpacs from './assets/logos/impacs-std.png'
+
+const CDM_LOGO = 'https://cdmconference.com/wp-content/uploads/2026/03/CDM-Checkpoint-logo-colour.png'
+const PARTNERS = [
+  { name: 'Central Housing and Planning Authority (CH&PA)', logo: logoChpa },
+  { name: 'Caribbean Community Climate Change Centre (CCCCC)', text: 'CCCCC' },
+  { name: 'CARICOM Implementation Agency for Crime and Security (CARICOM IMPACS)', logo: logoImpacs }
+]
+
+function CdmLogo() {
+  const [ok, setOk] = useState(true)
+  if (!ok) return <Mark />
+  return <span className="cdm-chip"><img src={CDM_LOGO} alt="CDM14 Conference" onError={() => setOk(false)} /></span>
+}
 
 const W = 1600
 const H = 900
@@ -121,10 +136,17 @@ export default function App() {
       <div className="stage" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
         <header className="topbar">
           <div className="brand">
-            <Mark />
+            <CdmLogo />
             <span className="brand-name">CDM14 Learning Lab</span>
             <span className="brand-sep" />
             <span className="brand-title">Digital Permitting for Risk Reduction: Planning at Speed</span>
+          </div>
+          <div className="partners" aria-label="Presenting agencies">
+            {PARTNERS.map((p) => (
+              <span key={p.name} className="partner-chip" title={p.name}>
+                {p.logo ? <img src={p.logo} alt={p.name} /> : <b>{p.text}</b>}
+              </span>
+            ))}
           </div>
         </header>
 

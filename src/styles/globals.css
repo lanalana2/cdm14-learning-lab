@@ -333,3 +333,11 @@ path.flowline { animation: dash 1.4s linear infinite; }
 .res-id { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .res-logo { display: grid; place-items: center; height: 48px; padding: 5px 10px; border-radius: 10px; background: #fff; }
 .res-logo img { height: 38px; width: auto; max-width: 110px; object-fit: contain; }
+
+/* Branding: CDM14 conference logo and presenting agencies */
+.cdm-chip { display: grid; place-items: center; height: 46px; padding: 4px 10px; border-radius: 10px; background: #fff; }
+.cdm-chip img { height: 38px; width: auto; max-width: 120px; object-fit: contain; }
+.partners { display: flex; align-items: center; gap: 8px; margin-left: 18px; padding-left: 18px; border-left: 1px solid rgba(255,255,255,0.28); }
+.partner-chip { display: grid; place-items: center; height: 46px; min-width: 46px; padding: 4px 8px; border-radius: 10px; background: #fff; box-shadow: 0 8px 20px -12px rgba(0,0,0,0.6); }
+.partner-chip img { height: 38px; width: auto; max-width: 90px; object-fit: contain; }
+.partner-chip b { font: 800 15px var(--display); letter-spacing: 0.04em; color: #0B6E69; padding: 0 4px; }
