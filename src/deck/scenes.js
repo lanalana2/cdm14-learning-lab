@@ -7,6 +7,8 @@ import qrCcccc from '../assets/qr/ccccc.png'
 import qrImpacs from '../assets/qr/impacs.png'
 import qrIdb from '../assets/qr/idb.png'
 import qrCdema from '../assets/qr/cdema.png'
+import qrHot from '../assets/qr/hot.png'
+import qrGfdrr from '../assets/qr/gfdrr.png'
 import logoChpa from '../assets/logos/chpa.png'
 import logoImpacs from '../assets/logos/impacs.png'
 
@@ -121,6 +123,8 @@ export const RESOURCES = [
   { name: 'CARICOM Implementation Agency for Crime and Security', short: 'CARICOM IMPACS', text: 'Regional cybersecurity resources, expertise and support', url: 'caricomimpacs.org', qr: qrImpacs, logo: logoImpacs },
   { name: 'Inter-American Development Bank', short: 'IDB RiskHUB', text: 'Open data, models and tools for disaster risk analysis in Latin America and the Caribbean', url: 'riskhub.iadb.org', qr: qrIdb },
   { name: 'Caribbean Disaster Emergency Management Agency', short: 'CDEMA GeoCRIS', text: 'Geospatial risk data through the Caribbean Risk Information System (CRIS)', url: 'cdema.org/cris', qr: qrCdema },
+  { name: 'Humanitarian OpenStreetMap Team', short: 'HOT', text: 'Open mapping and map data that support disaster management and risk reduction', url: 'hotosm.org', qr: qrHot },
+  { name: 'Global Facility for Disaster Reduction and Recovery', short: 'GFDRR', text: 'Knowledge, funding and technical assistance to understand and reduce risk from natural hazards and climate change', url: 'gfdrr.org/en', qr: qrGfdrr },
   { name: 'Caribbean Development Bank', short: 'CDB', text: 'Partner programmes and resources' },
   { name: 'European Union', short: 'EU', text: 'Partner programmes and resources' },
   { name: 'UK Foreign, Commonwealth & Development Office', short: 'FCDO', text: 'Partner programmes and resources' }
